@@ -96,6 +96,10 @@ class Graphics
     short x=0, short y=0, short w=0, short h=0, unsigned int color=0);
 
   /* /// */
+  public: void drawLine(
+    short x0, short y0, short x1, short y1, unsigned int color=0);
+
+  /* /// */
   public: void fillScreen(unsigned int color=0);
 
   /* /// */

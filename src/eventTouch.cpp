@@ -5,7 +5,6 @@
 #include "justFunctions.h"
 #include "globals.h"
 
-
 // 
 void 
 EventTouch::init(void)
@@ -21,6 +20,15 @@ EventTouch::init(void)
   // this->addEventOn("btn-1", EVENT_PRESS, {0, DISPLAY_WIDTH, 0, DISPLAY_HEIGHT}, {4, 4.2});
   // this->addEventOn("btn-2", EVENT_SWIPE_RIGHT, {0, DISPLAY_WIDTH, 0, DISPLAY_HEIGHT}, {0, 2}, DISPLAY_WIDTH, AXIS_X);
 }
+
+#if VISIBLE_AREA_EVENT
+// 
+void 
+EventTouch::visibleAreaEvent(Graphics& graph)
+{
+  this->graph = graph;
+}
+#endif
 
 // 
 TouchData 
@@ -142,6 +150,23 @@ EventTouch::addEventOn(String id, short type, short x, short y, Area a,
 
     this->events[id] = ed;
     this->countEvents++;
+
+#if VISIBLE_AREA_EVENT
+    short dw = DISPLAY_WIDTH;
+    short n  = 1;
+
+    short x0 = dw - ed.area.minX;
+    short y0 = ed.area.minY;
+    short x1 = dw - ed.area.maxX;
+    short y1 = ed.area.maxY;
+
+    unsigned int color = RGB565_WHITE;
+
+    this->graph.drawLine(x0-n,   y0, x1+n,   y0, color);
+    this->graph.drawLine(x0-n,   y0, x0-n,   y1, color);
+    this->graph.drawLine(x0-n, y1-n, x1+n, y1-n, color);
+    this->graph.drawLine(x1+n, y1-n, x1+n,   y0, color);
+#endif
   }
 }
 

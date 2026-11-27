@@ -129,6 +129,12 @@ GameColorMatching::reset(void)
   this->etouch->delEvent(this->BTN_MID);
   this->etouch->delEvent(this->BTN_RIGHT);
   this->etouch->delEvent(this->BTN_PLAY);
+  this->etouch->delEvent(this->BTN_YES);
+  this->etouch->delEvent(this->BTN_YES);
+  this->etouch->delEvent(this->BTN_NO);
+  this->etouch->delEvent(this->BTN_PREV);
+  this->etouch->delEvent(this->BTN_NEXT);
+  this->etouch->delEvent(this->BTN_EXIT);
 }
 
 // 
@@ -270,35 +276,36 @@ GameColorMatching::winScreensaver(bool leaving)
 {
   this->selectedWin = this->WIN_SCREENSAVER;
 
+  this->etouch->delEvent(this->BTN_PLAY);
+
   auto displayGUIBtnPlay = [this](unsigned int color)
   {
     this->graph.guiButtom(
       {"[ ИГРАТЬ ]", 3, 70, 90, {{255,255,255}}},
-      {DISPLAY_WIDTH-270, 90, 218, 34}, color);
+      {270, 90, 218, 34}, color);
   };
 
   if (!leaving)
   {
-    this->etouch->addEventOn(
-      this->BTN_PLAY, EVENT_CLICK, DISPLAY_WIDTH-270, 90, {0,218, 0,34});
-
     this->graph.fillScreen(this->colorBg);
     this->graph.setColorBackground(this->colorBg);
     this->graph.print("СОПОСТАВЛЕНИЕ ЦВЕТА", 2, 40, 30, {{245,245,245}});
 
-    // displayGUIBtnPlay(this->colorGreen);
+    displayGUIBtnPlay(this->colorGreen);
+    this->etouch->addEventOn(
+      this->BTN_PLAY, EVENT_CLICK, DISPLAY_WIDTH-270, 90, {0,220, 0,34});
 
-    // this->graph.setColorBackground();
-    // this->graph.print("(^_^) Соня с днём рождения! (^_^)", 1, 70, 160, {{255,255,255}});
+    this->graph.setColorBackground();
+    this->graph.print("(^_^) Соня с днём рождения! (^_^)", 1, 70, 160, {{255,255,255}});
   }
   else
   {
-    // if (this->td.id == this->BTN_PLAY)
-    // {
-    //   displayGUIBtnPlay(this->colorBg);
-    //   delay(100);
-    //   this->winBannerManual();
-    // }
+    if (this->td.id == this->BTN_PLAY)
+    {
+      displayGUIBtnPlay(this->colorBg);
+      delay(100);
+      this->winBannerManual();
+    }
   }
 }
 
@@ -311,9 +318,6 @@ GameColorMatching::winScreensaverCount(bool leaving)
   short n = 5;
   short w = DISPLAY_WIDTH/3;
   short h = DISPLAY_HEIGHT;
-
-  this->etouch->delEvent(this->BTN_YES);
-  this->etouch->delEvent(this->BTN_NO);
 
   this->graph.fillScreen();
   this->graph.print("СТАРТ ЧЕРЕЗ", 3, 50, 30, {{255,255,255}});
@@ -344,14 +348,15 @@ GameColorMatching::winBannerManual(bool leaving)
 {
   this->selectedWin = this->WIN_BANNER_MANUAL;
 
-  auto displayGUIBtnYes = [this](unsigned int color)
-  {
+  this->etouch->delEvent(this->BTN_YES);
+  this->etouch->delEvent(this->BTN_NO);
+
+  auto displayGUIBtnYes = [this](unsigned int color){
     this->graph.guiButtom({"[ ДА ]", 3, 30, 90, {{255,255,255}}}, 
       {DISPLAY_WIDTH-133, 90, 119, 34}, color);
   };
 
-  auto displayGUIBtnNo = [this](unsigned int color)
-  {
+  auto displayGUIBtnNo = [this](unsigned int color){
     this->graph.guiButtom({"[ НЕТ ]", 3, 175, 90, {{255,255,255}}},
       {18, 90, 143, 34}, color);
   };
@@ -359,8 +364,6 @@ GameColorMatching::winBannerManual(bool leaving)
   if (!leaving)
   {
     short dw = DISPLAY_WIDTH;
-
-    this->etouch->delEvent(this->BTN_PLAY);
 
     this->etouch->addEventOn(this->BTN_YES, EVENT_CLICK,     10, 90, {0,119, 0,34});
     this->etouch->addEventOn(this->BTN_NO,  EVENT_CLICK, dw-153, 90, {0,143, 0,34});
@@ -396,78 +399,73 @@ GameColorMatching::winManual(bool leaving)
 {
   this->selectedWin = this->WIN_MANUAL;
 
+  this->etouch->delEvent(this->BTN_PREV);
+  this->etouch->delEvent(this->BTN_NEXT);
+  this->etouch->delEvent(this->BTN_EXIT);
+
   short dw = DISPLAY_WIDTH;
   short dh = DISPLAY_HEIGHT;
 
-  auto displayGUIBtn = [this, &dw, &dh](String btn, unsigned int color)
+  auto displayGUIBtnNext = [this, &dw, &dh](unsigned int color, bool addEvent=false)
   {
+    if (addEvent)
+    {
+      this->etouch->addEventOn(
+        this->BTN_NEXT, EVENT_CLICK, dw-15-78, dh-37+5, {0,78,0,25});
+    }
 
-    // if (btn == "next")
-    // {
-    //   this->graph.guiButtom(
-    //     {"[ >> ]", 2, dw-76, dh-30, {{255,255,255}}}, {12, dh-32, 76, 25}, color);
-    // }
-    // else if (btn == "prev")
-    // {
-    //   this->graph.guiButtom(
-    //     {"[ << ]", 2, 25, dh-30, {{255,255,255}}}, {dw-90, dh-32, 77, 25}, color);
-    // }
-    // else if (btn == "exit")
-    // {
-    //   this->graph.guiButtom({"[ ВЫЙТИ ]", 2, 25, dh-30, {{255,255,255}}},
-    //     {dw-132, dh-32, 120, 25}, color);
-    // }
+    this->graph.guiButtom(
+      {"[ >> ]", 2, dw-76, dh-30, {{255,255,255}}}, {12, dh-32, 76, 25}, color);
   };
 
-  // auto displayGUIBtnPrev = [this, &dw, &dh](unsigned int color){
-  //   this->graph.guiButtom(
-  //     {"[ << ]", 2, 25, dh-30, {{255,255,255}}}, {dw-90, dh-32, 77, 25}, color);
-  // };
+  auto displayGUIBtnPrev = [this, &dw, &dh](unsigned int color, bool addEvent=false)
+  {
+    if (addEvent)
+    {
+      this->etouch->addEventOn(
+        this->BTN_PREV, EVENT_CLICK, 10, dh-37+5, {0,78,0,25});
+    }
 
-  // auto displayGUIBtnExit = [this, &dw, &dh](unsigned int color){
-  //   this->graph.guiButtom({"[ ВЫЙТИ ]", 2, 25, dh-30, {{255,255,255}}},
-  //     {dw-132, dh-32, 120, 25}, color);
-  // };
+    this->graph.guiButtom(
+      {"[ << ]", 2, 25, dh-30, {{255,255,255}}}, {dw-90, dh-32, 77, 25}, color);
+  };
+
+  auto displayGUIBtnExit = [this, &dw, &dh](unsigned int color, bool addEvent=false)
+  {
+    if (addEvent)
+    {
+      this->etouch->addEventOn(
+        this->BTN_EXIT, EVENT_CLICK, 10, dh-37+5, {0,78,0,25});
+    }
+
+    this->graph.guiButtom({"[ ВЫЙТИ ]", 2, 25, dh-30, {{255,255,255}}},
+      {dw-132, dh-32, 120, 25}, color);
+  };
 
   if (!leaving)
   {
     short pause = 1500;
 
-    this->etouch->delEvent(this->BTN_YES);
-    this->etouch->delEvent(this->BTN_NO);
-    this->etouch->delEvent(this->BTN_PREV);
-    this->etouch->delEvent(this->BTN_NEXT);
-    this->etouch->delEvent(this->BTN_EXIT);
-
     this->graph.fillScreen(this->colorBg);
     this->graph.print(String(this->nextStep+1)+"/"+String(this->totalStep+1), 
       1, dw/2-5 + (this->nextStep==0?20:0), dh-15, {{255,255,255}});
-
-#define ADD_EVENT_BTN_NEXT this->etouch->addEventOn(this->BTN_NEXT, EVENT_CLICK, dw-15-78, dh-37+5, {0,78,0,25});
-#define ADD_EVENT_BTN_PREV this->etouch->addEventOn(this->BTN_PREV, EVENT_CLICK,       10, dh-37+5, {0,78,0,25});
-#define ADD_EVENT_BTN_EXIT this->etouch->addEventOn(this->BTN_EXIT, EVENT_CLICK,       10, dh-37+5, {0,78,0,25});
 
     switch(this->nextStep)
     {
       case 0:
       {
-        ADD_EVENT_BTN_EXIT
-        ADD_EVENT_BTN_NEXT
         this->graph.print(
           "И ТАК, СОНЯ, ЧИТАЙ \nВНИМАТЕЛЬНО: КАК \nИГРАТЬ В ИГРУ.", 2, 25, 30, 
           {{255,255,255}}, 1, 5);
         delay(pause);
-        displayGUIBtn("next", this->colorOrange);
-        displayGUIBtn("exit", this->colorRed);
+        displayGUIBtnNext(this->colorOrange, true);
+        displayGUIBtnExit(this->colorRed,    true);
 
         break;
       }
 
       case 1:
       {
-        ADD_EVENT_BTN_NEXT
-        ADD_EVENT_BTN_PREV
-
         this->graph.setColorBackground();
         this->graph.fillRect(0, 0, dw, 25);
         this->graph.print("Счет: 0 (0)", 2, 20, 0, {{255,255,255}});
@@ -477,51 +475,48 @@ GameColorMatching::winManual(bool leaving)
           "В ВЕРХНЕЙ ЧАСТИ ЭКРАНА\nОТОБРАЖАЕТСЯ ТВОЙ СЧЁТ,\nА В СКОБКАХ - РЕКОРД.\n        ПОНЯТНО?", 
           2, 25, 35, {{255,255,255}}, 1, 5);
         delay(pause);
-        displayGUIBtn("next", this->colorOrange);
-        displayGUIBtn("prev", this->colorOrange);
+        displayGUIBtnNext(this->colorOrange, true);
+        displayGUIBtnPrev(this->colorOrange, true);
 
         break;
       }
 
-      // case 2:
-      // {
-      //   ADD_EVENT_BTN_NEXT
-      //   ADD_EVENT_BTN_PREV
-      //   this->graph.print(
-      //     "ТВОЯ ЗАДАЧА - ВЫБРАТЬ\nЦВЕТ, КОТОРЫМ СЕЙЧАС\nСВЕТИТСЯ СВЕТОДИОД.", 
-      //     2, 25, 30, {{255,255,255}}, 1, 5);
-      //   delay(pause);
-      //   this->graph.setColorBackground(this->colorOrange);
-      //   this->graph.fillRect(15, dh-37+5, 78, 25, this->colorOrange);
-      //   this->graph.print("[ >> ]", 2, dw-80, dh-35+5, {{255,255,255}});
+      case 2:
+      {
+        this->graph.print(
+          "ТВОЯ ЗАДАЧА - ВЫБРАТЬ\nЦВЕТ, КОТОРЫМ СЕЙЧАС\nСВЕТИТСЯ СВЕТОДИОД.", 
+          2, 25, 30, {{255,255,255}}, 1, 5);
+        delay(pause);
+        displayGUIBtnNext(this->colorOrange, true);
+        displayGUIBtnPrev(this->colorOrange, true);
 
-      //   // this->graph.fillRect(dw-(80+10), dh-37+5, 77, 25, this->colorOrange);
-      //   this->graph.print("", 2, 15+10, DISPLAY_HEIGHT-35+5);
-
-      //   break;
-      // }
+        break;
+      }
     }
-
-#undef ADD_EVENT_BTN_NEXT
-#undef ADD_EVENT_BTN_PREV
-#undef ADD_EVENT_BTN_EXIT
   }
   
   else
   {
     if (this->td.id == this->BTN_NEXT)
     {
-      displayGUIBtn("next", this->colorBg);
+      displayGUIBtnNext(this->colorBg);
       delay(100);
       this->nextStep++;
       this->winManual();
     }
     else if (this->td.id == this->BTN_PREV)
     {
-      displayGUIBtn("prev", this->colorBg);
+      displayGUIBtnPrev(this->colorBg);
       delay(100);
       this->nextStep--;
       this->winManual();
+    }
+
+    else if (this->td.id == this->BTN_EXIT)
+    {
+      displayGUIBtnExit(this->colorBg);
+      delay(100);
+      this->winBannerManual();
     }
   }
 }

@@ -11,6 +11,10 @@
 #include "magicNum.h"
 #include "t_TouchData.h"
 
+#if VISIBLE_AREA_EVENT
+#include "graphics.h"
+#endif
+
 class EventTouch
 {
   private: const short SDA_PIN    = 18;
@@ -30,6 +34,10 @@ class EventTouch
 
   private: float startTime = V_NULL;
   private: float tapTime = V_NULL;
+
+#if VISIBLE_AREA_EVENT
+  private: Graphics graph;
+#endif
 
   private: struct Area
   {
@@ -64,6 +72,11 @@ class EventTouch
 
   /* /// */
   public: void init(void);
+
+#if VISIBLE_AREA_EVENT
+  /* /// */
+  public: void visibleAreaEvent(Graphics& graph);
+#endif
 
   /* /// */
   private: void readEventTouch(void);

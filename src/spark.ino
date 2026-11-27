@@ -20,21 +20,21 @@ Graphics graph    = Graphics();
 // };
 
 
-static std::vector<String> chs = 
-{
-  "Аа","Бб","Вв","Гг","Дд","Ее","Ёё","Жж","Зз","Ии","Йй","Кк","Лл","Мм","Нн",
-  "Оо","Пп","Рр","Сс","Тт","Уу","Фф","Хх","Цц","Чч","Шш","Щщ","Ъъ","Ыы","Ьь",
-  "Ээ","Юю","Яя",
+// static std::vector<String> chs = 
+// {
+//   "Аа","Бб","Вв","Гг","Дд","Ее","Ёё","Жж","Зз","Ии","Йй","Кк","Лл","Мм","Нн",
+//   "Оо","Пп","Рр","Сс","Тт","Уу","Фф","Хх","Цц","Чч","Шш","Щщ","Ъъ","Ыы","Ьь",
+//   "Ээ","Юю","Яя",
 
-  "Aa","Bb","Cc","Dd","Ee","Ff","Gg","Hh","Ii","Jj","Kk","Ll","Mm","Nn","Oo",
-  "Pp","Qq","Rr","Ss","Tt","Uu","Vv","Ww","Xx","Yy","Zz",
+//   "Aa","Bb","Cc","Dd","Ee","Ff","Gg","Hh","Ii","Jj","Kk","Ll","Mm","Nn","Oo",
+//   "Pp","Qq","Rr","Ss","Tt","Uu","Vv","Ww","Xx","Yy","Zz",
 
-  "0","1","2","3","4","5","6","7","8","9",
+//   "0","1","2","3","4","5","6","7","8","9",
 
-  "!","\"","#","$","%","&","'","(",")","*","+",",","-",".","/",":",";","<","=",
-  ">","?","@","[","\\","]","^","_","`","{","|","}","~"
-};
-short n = 0;
+//   "!","\"","#","$","%","&","'","(",")","*","+",",","-",".","/",":",";","<","=",
+//   ">","?","@","[","\\","]","^","_","`","{","|","}","~"
+// };
+// short n = 0;
 
 
 // 
@@ -57,14 +57,15 @@ void setup(void)
   etouch.init();
   graph.init();
 
-  graph.print(chs[n], 3, 20, 30, {{255,255,255}});
+#if VISIBLE_AREA_EVENT
+  etouch.visibleAreaEvent(graph);
+#endif
 
-  etouch.addEventOn("prev", EVENT_CLICK, 0, 0, {0, DISPLAY_WIDTH/2, 0, DISPLAY_HEIGHT});
-  etouch.addEventOn("next", EVENT_CLICK, 0, 0, {DISPLAY_WIDTH/2, DISPLAY_WIDTH, 0, DISPLAY_HEIGHT});
+  // graph.print("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ", 2, 20, 30, {{255,255,255}});
 
-  // graph.print("", 3, 20, 30, {{255,255,255}});
+  // etouch.addEventOn("tt", EVENT_CLICK, DISPLAY_WIDTH-270, 90, {0,218, 0,34});
 
-  // obj = GameColorMatching{graph, etouch};
+  obj = GameColorMatching{graph, etouch};
 
   ledcAttach(DISPLAY_PIN, 5000, 8);
   setBacklight();
@@ -84,19 +85,10 @@ void loop(void)
       break;
 
     case EVENT_CLICK:
-    {
-      graph.fillScreen();
-
-      if (td.id == "next" && n+1 < chs.size()) n++;
-      else if (td.id == "prev" && n-1 >= 0) n--;
-        
-      graph.print(chs[n], 3, 20, 30, {{255,255,255}});
-
 #if SERIAL_DEBUG
       Serial.printf("Клик, x=%d y=%d, ID: %s\n", td.x, td.y, td.id.c_str());
 #endif
       break;
-    }
 
     case EVENT_SWIPE_LEFT:
 #if SERIAL_DEBUG
@@ -193,8 +185,8 @@ void loop(void)
   // }
 
 
-  // if (!std::holds_alternative<std::monostate>(obj))
-  // {
-  //   std::get<GameColorMatching>(obj).view(td);
-  // }
+  if (!std::holds_alternative<std::monostate>(obj))
+  {
+    std::get<GameColorMatching>(obj).view(td);
+  }
 }

@@ -145,10 +145,10 @@ void
 Graphics::drawRect2(Glyphs frame, 
   short scale, short offsetX, short offsetY, int color, bool clear)
 {
-  if (sizeof(frame) <= 0) return;
+  if (frame.size() <= 0) return;
 
   short x, y;
-  short h = sizeof(frame) / sizeof(frame[0]);
+  // short h = sizeof(frame) / sizeof(frame[0]);
 
   // if (clearOldFrame && oldFrame.isNull())
   // {
@@ -176,10 +176,10 @@ Graphics::drawRect2(Glyphs frame,
   if (clear)
     this->fillScreen(this->colorBackground);
 
-  for (y = 0; y < h; y++)
+  for (y = 0; y < frame.size(); y++)
   {
-    std::array<signed char, 5> line = frame[y];
-    for (x = 0; x < sizeof(line); x++)
+    std::vector<signed char> line = frame[y];
+    for (x = 0; x < line.size(); x++)
     {
       int colorCh = (int)this->colorBackground;
 
@@ -196,10 +196,16 @@ Graphics::drawRect2(Glyphs frame,
 
 // 
 void 
-Graphics::fillRect(short x, short y, short w, short h, 
-  unsigned int color)
+Graphics::fillRect(short x, short y, short w, short h, unsigned int color)
 {
   this->gfx->fillRect(x, y, w, h, color);
+}
+
+// 
+void 
+Graphics::drawLine(short x0, short y0, short x1, short y1, unsigned int color)
+{
+  this->gfx->drawLine(x0, y0, x1, y1, color);
 }
 
 // 
@@ -289,7 +295,7 @@ Graphics::print(
       code2 = (short) s[++i];
 
     Glyphs gl = this->ch.getChar(code1, code2);
-    offsetX  += sizeof(gl[0]) * (_x>0?1:0) + (_x>0?space * scale:0);
+    offsetX  += gl[0].size() * (_x>0?1:0) + (_x>0?space * scale:0);
 
     _x++;
 
@@ -323,7 +329,7 @@ Graphics::guiButtom(
     unsigned int color)
 {
   this->setColorBackground(color);
-  this->fillRect(rect.x, rect.y, rect.w, rect.h, color);
+  this->fillRect(DISPLAY_WIDTH - rect.x, rect.y, rect.w, rect.h, color);
   this->print(text.str, text.scale, text.x, text.y, text.color, 
     text.space, text.lineHeight);
 }
