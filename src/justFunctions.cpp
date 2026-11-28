@@ -85,8 +85,91 @@ exsitsFile(const String &path)
 }
 
 // 
+__Resource 
+readFile2(const String &path, short type)
+{
+  File fd1, fd2;
+  DeserializationError err;
+  JsonDocument r1 = {};
+  Glyph r2        = {};
+
+  auto openFile = [](File& fd, const String& path)
+  {
+    if (exsitsFile(path))
+      fd = LittleFS.open(path, FILE_READ);
+
+    if (!fd) 
+      return false;
+
+    return true;
+  };
+
+  auto getJson = [r1, fd1]()
+  {
+    DeserializationError err = deserializeJson(r1, fd1);
+
+    if (err || r1.isNull())
+    {
+#if SERIAL_DEBUG
+      Serial.println("Ошибка объекта...");
+ #endif
+      return false;
+    }
+
+    return true;
+  };
+  
+  if (!openFile(fd1, path))
+    return {};
+
+  if (type == TYPE_DT_JSON)
+  {
+    if (!getJson()) return {};
+  }
+  else if (type == TYPE_DT_BIN)
+  {
+    if (!getJson() || 
+        !r1["rows"].is<JsonVariant>() && 
+        !r1["cols"].is<JsonVariant>() && 
+        !r1["file"].is<JsonVariant>() || !openFile(fd2, r1["file"])) 
+    {
+      return {};
+    }
+
+    short rows = r1["rows"];
+    short cols = r1["cols"];
+
+    size_t sz     = (size_t)rows * cols;
+    uint8_t* data = new uint8_t[sz];
+
+    int bytesRead = fd2.read(data, sz);
+    fd2.close();
+
+    if (bytesRead != (int)sz)
+    {
+#if SERIAL_DEBUG
+      Serial.println("Прочитано неверное количество байт");
+#endif
+    }
+    else
+    {
+      for (short r = 0; r < rows; r++)
+        for (short c = 0; c < cols; c++)
+          r2[r][c] = data[r * cols + c];
+    }
+
+    delete[] data;
+  }
+
+  fd1.close();
+
+       if (type == TYPE_DT_JSON) return r1;
+  else if (type == TYPE_DT_BIN)  return r2;
+}
+
+// 
 bool 
-saveFile(const String &path, JsonDocument dt, char *mode)
+writeFile(const String &path, JsonDocument dt, char *mode)
 {
   if (mode != FILE_WRITE && mode != FILE_APPEND) 
     return false;
@@ -253,7 +336,7 @@ fileConf(bool update)
   if (check1 && check2)
   {
     if (update)
-      saveFile(pathConf, config);
+      writeFile(pathConf, config);
 
     config = readFile(pathConf);      
   }
@@ -280,4 +363,3 @@ setColorLED(float r, float g, float b)
   analogWrite(LED_G, 255 - g);
   analogWrite(LED_B, 255 - b);
 }
-

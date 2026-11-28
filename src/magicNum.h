@@ -15,6 +15,10 @@
 #define EVENT_SWIPE_UP 6
 #define EVENT_SWIPE_DOWN 7
 
+/* Типы данных */
+#define TYPE_DT_JSON 0
+#define TYPE_DT_BIN 1
+
 /* Ось */
 #define AXIS_X 0
 #define AXIS_Y 1

@@ -20,7 +20,7 @@
 #include <ArduinoJson.h>
 #include <array>
 #include "magicNum.h"
-#include "t_Glyphs.h"
+#include "t_Glyph.h"
 
 class Chars
 {
@@ -28,7 +28,7 @@ class Chars
   public: Chars(void) {}
 
   /* /// */
-  public: Glyphs getChar(short code1=V_NULL, short code2=V_NULL);
+  public: Glyph getChar(short code1=V_NULL, short code2=V_NULL);
 };
 
 #endif

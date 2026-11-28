@@ -11,7 +11,7 @@
 #include <Arduino_GFX_Library.h>
 #include <ArduinoJson.h>
 #include "chars.h"
-#include "t_Glyphs.h"
+#include "t_Glyph.h"
 
 class Graphics
 {
@@ -87,7 +87,7 @@ class Graphics
     int color=V_NULL, bool clear=true);
 
   /* /// */
-  public: void drawRect2(Glyphs frame, 
+  public: void drawRect2(Glyph frame, 
     short scale=1, short offsetX=0, short offsetY=0, 
     int color=V_NULL, bool clear=true);
 
@@ -130,7 +130,7 @@ class Graphics
   public: void displayOff(void);
 
   /* /// */
-  public: void guiButtom(
+  public: void createButton(
     PRM_GUIButtom_Text text, 
     PRM_GUIButtom_Rect rect, 
     unsigned int color=0);

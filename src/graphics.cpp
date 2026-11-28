@@ -76,7 +76,7 @@ Graphics::drawPixel(JsonArray frame,
     {
       int color = this->colorBackground;
 
-      if (line[x] != -1)
+      if (line[x] != 1)
         color = (color == -1 ? line[x] : color);
 
       this->gfx->drawPixel(
@@ -129,7 +129,7 @@ Graphics::drawRect(JsonArray frame,
     {
       int colorCh = (int)this->colorBackground;
 
-      if (line[x] != -1)
+      if (line[x] != 1)
         colorCh = (color == -1 ? line[x] : color);
 
       this->fillRect(
@@ -142,7 +142,7 @@ Graphics::drawRect(JsonArray frame,
 
 // 
 void 
-Graphics::drawRect2(Glyphs frame, 
+Graphics::drawRect2(Glyph frame, 
   short scale, short offsetX, short offsetY, int color, bool clear)
 {
   if (frame.size() <= 0) return;
@@ -178,12 +178,12 @@ Graphics::drawRect2(Glyphs frame,
 
   for (y = 0; y < frame.size(); y++)
   {
-    std::vector<signed char> line = frame[y];
+    std::vector<unsigned char> line = frame[y];
     for (x = 0; x < line.size(); x++)
     {
       int colorCh = (int)this->colorBackground;
 
-      if (line[x] != -1)
+      if (line[x] != 1)
         colorCh = (color == -1 ? line[x] : color);
 
       this->fillRect(
@@ -294,7 +294,7 @@ Graphics::print(
     if (code1 > 127)
       code2 = (short) s[++i];
 
-    Glyphs gl = this->ch.getChar(code1, code2);
+    Glyph gl = this->ch.getChar(code1, code2);
     offsetX  += gl[0].size() * (_x>0?1:0) + (_x>0?space * scale:0);
 
     _x++;
@@ -323,7 +323,7 @@ Graphics::displayOff()
 
 // 
 void 
-Graphics::guiButtom(
+Graphics::createButton(
     PRM_GUIButtom_Text text, 
     PRM_GUIButtom_Rect rect, 
     unsigned int color)

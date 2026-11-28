@@ -2,7 +2,6 @@
 #include "eventTouch.h"
 #include "justFunctions.h"
 #include "globals.h"
-#include <vector>
 
 EventTouch etouch = EventTouch();
 Graphics graph    = Graphics();
@@ -62,13 +61,35 @@ void setup(void)
 #endif
 
   // graph.print("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ", 2, 20, 30, {{255,255,255}});
-
   // etouch.addEventOn("tt", EVENT_CLICK, DISPLAY_WIDTH-270, 90, {0,218, 0,34});
 
   obj = GameColorMatching{graph, etouch};
 
   ledcAttach(DISPLAY_PIN, 5000, 8);
   setBacklight();
+
+  // char json[] = R"json(
+  // {
+  //   "title": "Привет, я эльфийски пень!"
+  // })json";
+
+  // JsonDocument tmp;
+  // DeserializationError err = deserializeJson(tmp, json);
+
+  String path  = "/spark/test.json";
+  __Resource tmp = readFile2(path);
+
+  if (!std::get<JsonDocument>(tmp).isNull() && 
+      std::get<JsonDocument>(tmp)["title"].is<JsonVariant>())
+  {
+    // Serial.println("Данные записаны!");
+    Serial.println((String)std::get<JsonDocument>(tmp)["title"]);
+  }
+  else
+  {
+    // Serial.println("Не получилось записать данные...");
+    Serial.println("Ошибка: пусто...");
+  }
 }
 
 // 

@@ -39,7 +39,7 @@ Screensaver::updateFMap(bool save)
   String path = this->rootDir + this->dirImg + this->fileMap + this->format;
 
   if (save)
-    saveFile(path, this->fmap);
+    writeFile(path, this->fmap);
 
   JsonDocument json = readFile(path);
   
@@ -74,7 +74,7 @@ Screensaver::addImg(String name, char json[])
 #endif
   }
   
-  else if (saveFile(path, dt))
+  else if (writeFile(path, dt))
   {
     this->fmap[name] = path;
     this->updateFMap();

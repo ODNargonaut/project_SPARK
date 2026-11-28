@@ -280,7 +280,7 @@ GameColorMatching::winScreensaver(bool leaving)
 
   auto displayGUIBtnPlay = [this](unsigned int color)
   {
-    this->graph.guiButtom(
+    this->graph.createButton(
       {"[ ИГРАТЬ ]", 3, 70, 90, {{255,255,255}}},
       {270, 90, 218, 34}, color);
   };
@@ -352,12 +352,12 @@ GameColorMatching::winBannerManual(bool leaving)
   this->etouch->delEvent(this->BTN_NO);
 
   auto displayGUIBtnYes = [this](unsigned int color){
-    this->graph.guiButtom({"[ ДА ]", 3, 30, 90, {{255,255,255}}}, 
+    this->graph.createButton({"[ ДА ]", 3, 30, 90, {{255,255,255}}}, 
       {DISPLAY_WIDTH-133, 90, 119, 34}, color);
   };
 
   auto displayGUIBtnNo = [this](unsigned int color){
-    this->graph.guiButtom({"[ НЕТ ]", 3, 175, 90, {{255,255,255}}},
+    this->graph.createButton({"[ НЕТ ]", 3, 175, 90, {{255,255,255}}},
       {18, 90, 143, 34}, color);
   };
 
@@ -414,7 +414,7 @@ GameColorMatching::winManual(bool leaving)
         this->BTN_NEXT, EVENT_CLICK, dw-15-78, dh-37+5, {0,78,0,25});
     }
 
-    this->graph.guiButtom(
+    this->graph.createButton(
       {"[ >> ]", 2, dw-76, dh-30, {{255,255,255}}}, {12, dh-32, 76, 25}, color);
   };
 
@@ -426,7 +426,7 @@ GameColorMatching::winManual(bool leaving)
         this->BTN_PREV, EVENT_CLICK, 10, dh-37+5, {0,78,0,25});
     }
 
-    this->graph.guiButtom(
+    this->graph.createButton(
       {"[ << ]", 2, 25, dh-30, {{255,255,255}}}, {dw-90, dh-32, 77, 25}, color);
   };
 
@@ -438,7 +438,7 @@ GameColorMatching::winManual(bool leaving)
         this->BTN_EXIT, EVENT_CLICK, 10, dh-37+5, {0,78,0,25});
     }
 
-    this->graph.guiButtom({"[ ВЫЙТИ ]", 2, 25, dh-30, {{255,255,255}}},
+    this->graph.createButton({"[ ВЫЙТИ ]", 2, 25, dh-30, {{255,255,255}}},
       {dw-132, dh-32, 120, 25}, color);
   };
 
