@@ -84,6 +84,30 @@ exsitsFile(const String &path)
   return LittleFS.exists(path);
 }
 
+
+// 
+void 
+showFilesDir(const String &path, short maxCount)
+{
+#if SERIAL_DEBUG
+  if (path.length() <= 0) return;
+  
+  File fdir   = LittleFS.open(path);
+  String name = "";
+  int count   = 0;
+
+  if (fdir)
+  {
+    while((name = fdir.getNextFileName()).length() > 0)
+    {
+      Serial.println(name);
+      if (++count > maxCount) break;
+    }
+  }
+#endif
+}
+
+
 // 
 static bool 
 openFile(File& fd, const String& path, const char* mode=FILE_READ)
@@ -143,37 +167,44 @@ readFileGlyph(const String &path)
   JsonDocument jd;
   Glyph res = {};
 
-  if (!getJson(fd1, jd)              || 
-      !jd["rows"].is<short int>()   && 
-      !jd["cols"].is<short int>()   && 
-      !jd["file"].is<const char*>() || !openFile(fd2, jd["file"])) 
+  if (openFile(fd1, path)          && 
+      getJson(fd1, jd)             &&
+      jd["rows"].is<short int>()   && 
+      jd["cols"].is<short int>()   && 
+      jd["file"].is<const char*>() && 
+      openFile(fd2, jd["file"])) 
   {
-    return {};
-  }
+    short rows = jd["rows"];
+    short cols = jd["cols"];
 
-  short rows = jd["rows"];
-  short cols = jd["cols"];
+    size_t sz     = (size_t)rows * cols;
+    uint8_t* data = new uint8_t[sz];
 
-  size_t sz     = (size_t)rows * cols;
-  uint8_t* data = new uint8_t[sz];
+    int bytesRead = fd2.read(data, sz);
+    fd2.close();
 
-  int bytesRead = fd2.read(data, sz);
-  fd2.close();
-
-  if (bytesRead != (int)sz)
-  {
+    if (bytesRead != (int)sz)
+    {
 #if SERIAL_DEBUG
     Serial.println("Прочитано неверное количество байт");
 #endif
-  }
-  else
-  {
-    for (short r = 0; r < rows; r++)
-      for (short c = 0; c < cols; c++)
-        res[r][c] = data[r * cols + c];
+    }
+    else
+    {
+      for (short r = 0; r < rows; r++)
+      {
+        std::vector<unsigned char> tmp;
+        for (short c = 0; c < cols; c++)
+          tmp.push_back(data[r * cols + c]);
+        res.push_back(tmp);
+      }
+    }
+
+    delete[] data;
   }
 
-  delete[] data;
+  fd1.close();
+
   return res;
 }
 
@@ -198,28 +229,28 @@ writeFileJSON(const String &path, JsonDocument data, char *mode)
 
 // 
 bool 
-writeFileGlyph(const String &path, Glyph data, char *mode)
+writeFileGlyph(const String &path, String pathForSave, Glyph data, char *mode)
 {
   File fd1, fd2;
   JsonDocument jd;
-  bool check = false;
+  String fileBin;
+  bool check = false, b = true;
 
-  if (!openFile(fd1, path, FILE_WRITE))
+  if (!exsitsFile(path))
+  {
+    b = openFile(fd1, path, FILE_WRITE);
+    fd1.close();
+  }
+
+  if (!b || !openFile(fd1, path)) 
     return false;
 
-  DeserializationError err = deserializeJson(jd, fd1);
-
-  if (err)
+  if (!(b = getJson(fd1, jd))  || 
+      !(jd["rows"].is<short int>() && 
+        jd["cols"].is<short int>() && 
+        jd["file"].is<const char*>()))
   {
-#if SERIAL_DEBUG
-  Serial.println("Ошибка объекта...");
-#endif
-  }
-  else if (jd.isNull() || 
-          !(jd["rows"].is<short int>() && 
-            jd["cols"].is<short int>() && 
-            jd["file"].is<const char*>()))
-  {
+    fileBin     = ((jd["file"].is<const char*>())?(String)jd["file"]:"");
     char json[] = R"json(
     {
       "rows": 0,
@@ -227,7 +258,7 @@ writeFileGlyph(const String &path, Glyph data, char *mode)
       "file": ""
     })json";
 
-    err = deserializeJson(jd, json);
+    DeserializationError err = deserializeJson(jd, json);
 
     if (err)
     {
@@ -236,36 +267,45 @@ writeFileGlyph(const String &path, Glyph data, char *mode)
 #endif
     }
     else
-    {
-      short ch1 = (short)random(1e4, 9999);
-      short ch2 = (short)random(1e4, 9999);
-      short ch3 = (short)random(1e4, 9999);
-
-      String name = String(ch1) + "-" + String(ch2) + "-" + String(ch3);
-
-      jd["file"] = "./" + name + ".bin";
-    }
+      b = true;
   }
+  else
+    fileBin = (String)jd["file"];
 
-  if (!err && !jd.isNull() && openFile(fd2, jd["file"]))
+  fd1.close();
+
+  if (b && !jd.isNull())
   {
-    short rows = data.size();
-    short cols = data[0].size();
-    
-    size_t sz   = (size_t)rows * cols;
-    uint8_t* dt = new uint8_t[sz];
+    if (fileBin.length() > 0 && removeFile(fileBin));
 
-    for (short r=0; r < rows; r++)
-      for (short c=0; c < cols; c++)
-        dt[r * cols + c] = data[r][c];
+    int ch1 = (int)random(1e4, 1e5);
+    int ch2 = (int)random(1e4, 1e5);
+    int ch3 = (int)random(1e4, 1e5);
 
-    jd["rows"] = rows;
-    jd["cols"] = cols;
+    String name = String(ch1) + "-" + String(ch2) + "-" + String(ch3);
 
-    fd2.write(dt, sz);
-    fd2.close();
-    delete[] dt;
-    check = serializeJson(jd, fd1) > 0;
+    jd["file"] = (pathForSave.length()<=0?"/":pathForSave) + name + ".bin";
+
+    if (openFile(fd2, jd["file"], FILE_WRITE))
+    {
+      short rows = data.size();
+      short cols = data[0].size();
+      
+      size_t sz   = (size_t)rows * cols;
+      uint8_t* dt = new uint8_t[sz];
+
+      for (short r=0; r < rows; r++)
+        for (short c=0; c < cols; c++)
+          dt[r * cols + c] = data[r][c];
+
+      jd["rows"] = rows;
+      jd["cols"] = cols;
+
+      fd2.write(dt, sz);
+      fd2.close();
+      delete[] dt;
+      check = writeFileJSON(path, jd);
+    }
   }
 
   return check;
@@ -361,7 +401,7 @@ fileConf(bool update)
 {
   String pathRootDir = ROOT_DIR;
   String pathConfDir = "/conf";
-  String fileConf    = "spark.conf";
+  String fileConf    = "/spark.conf";
   String pathConf    = pathRootDir + pathConfDir + fileConf;
 
   bool check1 = true;

@@ -15,7 +15,7 @@ class Screensaver
   Graphics graph;
 
   String rootDir  = ROOT_DIR;
-  String dirImg   = "/img";
+  String dirImg   = "/img/";
   String dirIData = "/data/";
   String format   = ".json";
 

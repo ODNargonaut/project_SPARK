@@ -21,6 +21,9 @@ float updateVarStartTime(float &v, const String k);
 bool exsitsFile(const String &path);
 
 // 
+void showFilesDir(const String &path="/", short maxCount=1e3);
+
+// 
 JsonDocument readFileJSON(const String &path);
 
 // 
@@ -31,7 +34,8 @@ bool writeFileJSON(
   const String &path, JsonDocument data={}, char *mode=FILE_WRITE);
 
 // 
-bool writeFileGlyph(const String &path, Glyph data={}, char *mode=FILE_WRITE);
+bool writeFileGlyph(const String &path, String puthForSave="/", Glyph data={}, 
+  char *mode=FILE_WRITE);
 
 // 
 bool removeFile(const String &path);
