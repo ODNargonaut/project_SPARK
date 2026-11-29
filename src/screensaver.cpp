@@ -25,11 +25,11 @@ Screensaver::view(void)
   JsonDocument scr;
   String name = config["screensaver"];
 
-  if ( this->fmap[name].is<JsonVariant>() && 
-      !(scr = readFile(this->fmap[name])).isNull() )
-  {
-    this->graph.drawRect(scr["frames"][0], 7, 220, 30);
-  }
+  // if ( this->fmap[name].is<JsonVariant>() && 
+  //     !(scr = readFile(this->fmap[name])).isNull() )
+  // {
+  //   this->graph.drawRect(scr["frames"][0], 7, 220, 30);
+  // }
 }
 
 // 
@@ -38,13 +38,13 @@ Screensaver::updateFMap(bool save)
 {
   String path = this->rootDir + this->dirImg + this->fileMap + this->format;
 
-  if (save)
-    writeFile(path, this->fmap);
+  // if (save)
+  //   writeFile(path, this->fmap);
 
-  JsonDocument json = readFile(path);
+  // JsonDocument json = readFile(path);
   
-  if (!json.isNull())
-    this->fmap = json;
+  // if (!json.isNull())
+  //   this->fmap = json;
 }
 
 // 
@@ -74,14 +74,14 @@ Screensaver::addImg(String name, char json[])
 #endif
   }
   
-  else if (writeFile(path, dt))
-  {
-    this->fmap[name] = path;
-    this->updateFMap();
+//   else if (writeFile(path, dt))
+//   {
+//     this->fmap[name] = path;
+//     this->updateFMap();
 
-#if SERIAL_DEBUG
-    Serial.println("Файл с заставкой был сохраненен!");
-    Serial.println((String)this->fmap[name]);
-#endif
-  }
+// #if SERIAL_DEBUG
+//     Serial.println("Файл с заставкой был сохраненен!");
+//     Serial.println((String)this->fmap[name]);
+// #endif
+//   }
 }

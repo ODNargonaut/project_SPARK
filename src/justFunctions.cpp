@@ -85,145 +85,190 @@ exsitsFile(const String &path)
 }
 
 // 
-__Resource 
-readFile2(const String &path, short type)
+static bool 
+openFile(File& fd, const String& path, const char* mode=FILE_READ)
 {
-  File fd1, fd2;
-  DeserializationError err;
-  JsonDocument r1 = {};
-  Glyph r2        = {};
+  if (exsitsFile(path))
+    fd = LittleFS.open(path, mode);
 
-  auto openFile = [](File& fd, const String& path)
-  {
-    if (exsitsFile(path))
-      fd = LittleFS.open(path, FILE_READ);
+  else if (mode == FILE_WRITE || mode == FILE_APPEND)
+    fd = LittleFS.open(path, mode, true);
 
-    if (!fd) 
-      return false;
+  if (!fd) 
+    return false;
 
-    return true;
-  };
-
-  auto getJson = [r1, fd1]()
-  {
-    DeserializationError err = deserializeJson(r1, fd1);
-
-    if (err || r1.isNull())
-    {
-#if SERIAL_DEBUG
-      Serial.println("Ошибка объекта...");
- #endif
-      return false;
-    }
-
-    return true;
-  };
-  
-  if (!openFile(fd1, path))
-    return {};
-
-  if (type == TYPE_DT_JSON)
-  {
-    if (!getJson()) return {};
-  }
-  else if (type == TYPE_DT_BIN)
-  {
-    if (!getJson() || 
-        !r1["rows"].is<JsonVariant>() && 
-        !r1["cols"].is<JsonVariant>() && 
-        !r1["file"].is<JsonVariant>() || !openFile(fd2, r1["file"])) 
-    {
-      return {};
-    }
-
-    short rows = r1["rows"];
-    short cols = r1["cols"];
-
-    size_t sz     = (size_t)rows * cols;
-    uint8_t* data = new uint8_t[sz];
-
-    int bytesRead = fd2.read(data, sz);
-    fd2.close();
-
-    if (bytesRead != (int)sz)
-    {
-#if SERIAL_DEBUG
-      Serial.println("Прочитано неверное количество байт");
-#endif
-    }
-    else
-    {
-      for (short r = 0; r < rows; r++)
-        for (short c = 0; c < cols; c++)
-          r2[r][c] = data[r * cols + c];
-    }
-
-    delete[] data;
-  }
-
-  fd1.close();
-
-       if (type == TYPE_DT_JSON) return r1;
-  else if (type == TYPE_DT_BIN)  return r2;
+  return true;
 }
 
 // 
-bool 
-writeFile(const String &path, JsonDocument dt, char *mode)
+static bool 
+getJson(File& fd, JsonDocument& jd)
 {
-  if (mode != FILE_WRITE && mode != FILE_APPEND) 
+  DeserializationError err = deserializeJson(jd, fd);
+
+  if (err || jd.isNull())
+  {
+#if SERIAL_DEBUG
+    Serial.println("Ошибка объекта...");
+#endif
     return false;
+  }
 
-  File file;
+  return true;
+}
 
-  if (!exsitsFile(path))
-    file = LittleFS.open(path, mode, true);
+
+// 
+JsonDocument 
+readFileJSON(const String &path)
+{
+  File fd;
+  JsonDocument jd;
+
+  if (!openFile(fd, path))
+    return {};
+
+  getJson(fd, jd);
+  fd.close();
+
+  return jd;
+}
+
+
+// 
+Glyph 
+readFileGlyph(const String &path)
+{
+  File fd1, fd2;
+  JsonDocument jd;
+  Glyph res = {};
+
+  if (!getJson(fd1, jd)              || 
+      !jd["rows"].is<short int>()   && 
+      !jd["cols"].is<short int>()   && 
+      !jd["file"].is<const char*>() || !openFile(fd2, jd["file"])) 
+  {
+    return {};
+  }
+
+  short rows = jd["rows"];
+  short cols = jd["cols"];
+
+  size_t sz     = (size_t)rows * cols;
+  uint8_t* data = new uint8_t[sz];
+
+  int bytesRead = fd2.read(data, sz);
+  fd2.close();
+
+  if (bytesRead != (int)sz)
+  {
+#if SERIAL_DEBUG
+    Serial.println("Прочитано неверное количество байт");
+#endif
+  }
   else
-    file = LittleFS.open(path, mode);
+  {
+    for (short r = 0; r < rows; r++)
+      for (short c = 0; c < cols; c++)
+        res[r][c] = data[r * cols + c];
+  }
 
-  if (!file) 
-    return false;
+  delete[] data;
+  return res;
+}
 
-  bool check = serializeJson(dt, file) > 0;
-  file.close();
+
+// 
+bool 
+writeFileJSON(const String &path, JsonDocument data, char *mode)
+{
+  File fd;
+  JsonDocument jd;
+  bool check = false;
+
+  if (!openFile(fd, path, FILE_WRITE))
+    return check;
+
+  check = serializeJson(data, fd) > 0;
+  fd.close();
 
   return check;
 }
 
 
 // 
-JsonDocument 
-readFile(const String &path)
+bool 
+writeFileGlyph(const String &path, Glyph data, char *mode)
 {
-  File file;
+  File fd1, fd2;
+  JsonDocument jd;
+  bool check = false;
 
-  if (!exsitsFile(path))
-    file = LittleFS.open(path, FILE_READ, true);
-  else
-    file = LittleFS.open(path, FILE_READ);
+  if (!openFile(fd1, path, FILE_WRITE))
+    return false;
 
-  if (!file)
+  DeserializationError err = deserializeJson(jd, fd1);
+
+  if (err)
   {
 #if SERIAL_DEBUG
-    Serial.println("Ошибка файла...");
+  Serial.println("Ошибка объекта...");
 #endif
-    return {};
   }
-
-  JsonDocument dt;
-  DeserializationError error = deserializeJson(dt, file);
-
-  file.close();
-
-  if (error || dt.isNull())
+  else if (jd.isNull() || 
+          !(jd["rows"].is<short int>() && 
+            jd["cols"].is<short int>() && 
+            jd["file"].is<const char*>()))
   {
+    char json[] = R"json(
+    {
+      "rows": 0,
+      "cols": 0,
+      "file": ""
+    })json";
+
+    err = deserializeJson(jd, json);
+
+    if (err)
+    {
 #if SERIAL_DEBUG
-    Serial.println("Ошибка объекта...");
+      Serial.println("Ошибка объекта...");
 #endif
-    return {};
+    }
+    else
+    {
+      short ch1 = (short)random(1e4, 9999);
+      short ch2 = (short)random(1e4, 9999);
+      short ch3 = (short)random(1e4, 9999);
+
+      String name = String(ch1) + "-" + String(ch2) + "-" + String(ch3);
+
+      jd["file"] = "./" + name + ".bin";
+    }
   }
 
-  return dt;
+  if (!err && !jd.isNull() && openFile(fd2, jd["file"]))
+  {
+    short rows = data.size();
+    short cols = data[0].size();
+    
+    size_t sz   = (size_t)rows * cols;
+    uint8_t* dt = new uint8_t[sz];
+
+    for (short r=0; r < rows; r++)
+      for (short c=0; c < cols; c++)
+        dt[r * cols + c] = data[r][c];
+
+    jd["rows"] = rows;
+    jd["cols"] = cols;
+
+    fd2.write(dt, sz);
+    fd2.close();
+    delete[] dt;
+    check = serializeJson(jd, fd1) > 0;
+  }
+
+  return check;
 }
 
 
@@ -336,9 +381,9 @@ fileConf(bool update)
   if (check1 && check2)
   {
     if (update)
-      writeFile(pathConf, config);
+      writeFileJSON(pathConf, config);
 
-    config = readFile(pathConf);      
+    config = readFileJSON(pathConf);      
   }
 }
 

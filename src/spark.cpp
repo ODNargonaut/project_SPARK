@@ -684,14 +684,14 @@ Spark::checkCountLED(void)
 JsonDocument 
 Spark::getJSON(String path, String name)
 {
-  JsonDocument sprites = readFile(path);
-  if (sprites.isNull())
-  {
-#if SERIAL_DEBUG
-    Serial.printf("Не получилось прочитать JSON файл для ф-ии %s\n", name.c_str());
-#endif
-  }
-  return sprites;
+//   JsonDocument sprites = readFile(path);
+//   if (sprites.isNull())
+//   {
+// #if SERIAL_DEBUG
+//     Serial.printf("Не получилось прочитать JSON файл для ф-ии %s\n", name.c_str());
+// #endif
+//   }
+//   return sprites;
 }
 
 // статическая голова 

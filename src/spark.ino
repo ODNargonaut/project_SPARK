@@ -76,20 +76,42 @@ void setup(void)
   // JsonDocument tmp;
   // DeserializationError err = deserializeJson(tmp, json);
 
-  String path  = "/spark/test.json";
-  __Resource tmp = readFile2(path);
+  String path = "/spark/test.json";
+  // Glyph gl    = readFileGlyph(path);
 
-  if (!std::get<JsonDocument>(tmp).isNull() && 
-      std::get<JsonDocument>(tmp)["title"].is<JsonVariant>())
-  {
-    // Serial.println("Данные записаны!");
-    Serial.println((String)std::get<JsonDocument>(tmp)["title"]);
-  }
+  if (exsitsFile(path))
+    Serial.println("Файл существует!");
   else
-  {
-    // Serial.println("Не получилось записать данные...");
-    Serial.println("Ошибка: пусто...");
-  }
+    Serial.println("его нет!");
+
+  // if (gl.size() > 0)
+  // {
+  //   // Serial.println("Данные записаны!");
+  //   Serial.println((int)gl.size());
+  // }
+  // else
+  // {
+  //   // Serial.println("Не получилось записать данные...");
+  //   Serial.println("Ошибка: пусто...");
+  // }
+
+  // Glyph buf = 
+  // {
+  //   {1,1,1,1,1},
+  //   {1,1,1,1,1},
+  //   {0,0,0,0,0},
+  //   {1,1,1,1,0},
+  //   {1,1,1,1,0},
+  //   {1,0,0,0,0},
+  //   {0,1,1,1,0},
+  //   {0,1,1,1,0},
+  //   {1,0,0,0,0}
+  // };
+
+  // if (writeFile2(path, buf, TYPE_DT_BIN))
+  //   Serial.println("Данные записаны!");
+  // else
+  //   Serial.println("Не получилось записать данные...");
 }
 
 // 
