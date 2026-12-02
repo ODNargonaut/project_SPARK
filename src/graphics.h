@@ -77,17 +77,14 @@ class Graphics
   public: void disableSaveOldFrame(void) { saveOldFrame = false; }
 
   /* /// */
-  public: void drawPixel(JsonArray frame, 
+  public: void drawPixel(
+    Glyph_uint8 frame8={}, Glyph_uint16 frame16={}, 
     short offsetX=0, short offsetY=0, 
     int color=V_NULL, bool clear=true);
 
   /* /// */
-  public: void drawRect(JsonArray frame, 
-    short scale=1, short offsetX=0, short offsetY=0, 
-    int color=V_NULL, bool clear=true);
-
-  /* /// */
-  public: void drawRect2(Glyph frame, 
+  public: void drawRect(
+    Glyph_uint8 frame8={}, Glyph_uint16 frame16={}, 
     short scale=1, short offsetX=0, short offsetY=0, 
     int color=V_NULL, bool clear=true);
 

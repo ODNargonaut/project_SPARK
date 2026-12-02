@@ -28,7 +28,7 @@ class Chars
   public: Chars(void) {}
 
   /* /// */
-  public: Glyph getChar(short code1=V_NULL, short code2=V_NULL);
+  public: Glyph_uint8 getChar(short code1=V_NULL, short code2=V_NULL);
 };
 
 #endif

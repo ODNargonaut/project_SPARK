@@ -26,13 +26,16 @@ Spark::Spark(Graphics& graph, EventTouch& etouch)
   this->etouch->addEventOn(this->BTN_REACTION_TOUCH, EVENT_CLICK, 0,0, 
     {0, DISPLAY_WIDTH, 0, DISPLAY_HEIGHT});
 
-  this->updateTimeChangeState();
-  this->updateTimeDozing();
+  // this->updateTimeChangeState();
+  // this->updateTimeDozing();
 
   this->posX = this->byDefPosX;
-  this->posY = this->byDefPosY;
+  // this->posY = this->byDefPosY;
+  this->posY = 0;
 
   this->graph.fillScreen(RGB565_BLACK);
+
+  // this->animation(1, 1.2, 0.3, this->getImgLooksAround());
 }
 
 // 
@@ -46,53 +49,56 @@ Spark::reset(void)
 void 
 Spark::view(TouchData td)
 {
-  if (this->state == this->STATE_SPARK_EXPECTATION)
-  {
-    if (td.type == EVENT_CLICK)
-    {
-      this->state = this->STATE_SPARK_REACTION_TOUCH;
-      this->resetCountsForLED();
-    }
+//   if (this->state == this->STATE_SPARK_EXPECTATION)
+//   {
+//     if (td.type == EVENT_CLICK)
+//     {
+//       this->state = this->STATE_SPARK_REACTION_TOUCH;
+//       this->resetCountsForLED();
+//     }
 
-    if (this->startTimeAnim  == 0 && 
-        this->startTimeMove  == 0 && 
-        this->startTimePause == 0 && 
-        this->countMoments   == 0)
-    {
-      if (getTime() >= updateVarStartTime(this->stateChangeTime, 
-                                          this->STT_STATE_CHANGE_TIME))
-      {
-        this->state = this->STATE_SPARK_GAME_OFFER;
-        this->resetTimersAMPI();
-        this->resetCountsForLED();
-      }
+//     if (this->startTimeAnim  == 0 && 
+//         this->startTimeMove  == 0 && 
+//         this->startTimePause == 0 && 
+//         this->countMoments   == 0)
+//     {
+//       if (getTime() >= updateVarStartTime(this->stateChangeTime, 
+//                                           this->STT_STATE_CHANGE_TIME))
+//       {
+//         this->state = this->STATE_SPARK_GAME_OFFER;
+//         this->resetTimersAMPI();
+//         this->resetCountsForLED();
+//       }
 
-      if (getTime() >= updateVarStartTime(this->startTimeDozing, 
-                                          this->STT_START_TIME_DOZING))
-      {
-        this->state = this->STATE_SPARK_DOZING;
-        this->resetTimersAMPI();
-        this->resetCountsForLED();
-      }
-    }
-  }
+//       if (getTime() >= updateVarStartTime(this->startTimeDozing, 
+//                                           this->STT_START_TIME_DOZING))
+//       {
+//         this->state = this->STATE_SPARK_DOZING;
+//         this->resetTimersAMPI();
+//         this->resetCountsForLED();
+//       }
+//     }
+//   }
 
-     if (this->state == this->STATE_SPARK_POWER_ON)       this->statePowerOn();
-else if (this->state == this->STATE_SPARK_EXPECTATION)    this->stateExpectation();
-else if (this->state == this->STATE_SPARK_REACTION_TOUCH) this->stateReactionTouch(td);
-else if (this->state == this->STATE_SPARK_SURPRISED)      this->stateSurprised();
-else if (this->state == this->STATE_SPARK_GAME_OFFER)     this->stateGameOffer();
-else if (this->state == this->STATE_SPARK_DOZING)         this->stateDozing(td);
+//      if (this->state == this->STATE_SPARK_POWER_ON)       this->statePowerOn();
+// else if (this->state == this->STATE_SPARK_EXPECTATION)    this->stateExpectation();
+// else if (this->state == this->STATE_SPARK_REACTION_TOUCH) this->stateReactionTouch(td);
+// else if (this->state == this->STATE_SPARK_SURPRISED)      this->stateSurprised();
+// else if (this->state == this->STATE_SPARK_GAME_OFFER)     this->stateGameOffer();
+// else if (this->state == this->STATE_SPARK_DOZING)         this->stateDozing(td);
 
   // if (td.type == EVENT_CLICK)
   // {
   //   JsonDocument sprites = this->getImgDozing();
-  //   this->graph.drawRect(
-  //         sprites["frames"][this->countFrames++], 2, this->byDefPosX, 0);
-
-  //   if (this->countFrames >= sprites["frames"].size())
+  //   this->graph.drawRect({}, sprites[this->countFrames++], 2, this->byDefPosX, 0);
+  // 
+  //   if (this->countFrames >= sprites.size())
   //     this->countFrames = 0;
   // }
+
+  // if (this->countMoments == 0)
+    this->animation(3, 2, 0.5, this->getImgLooksAround());
+    printMemory();
 }
 
 // 
@@ -178,7 +184,7 @@ Spark::stateExpectation(void)
         case 0:
         {
           if (this->countMoments == 0)
-            this->animation(1, 1.2, 0.3, this->getImgChangePose());
+            this->animation(1, 1.2, 0.3, this->getImgMovesEars());
 
           else if (this->countMoments == 1) b = true;
 
@@ -573,7 +579,7 @@ Spark::pause(short nm, float st)
 
 // 
 void 
-Spark::movement(short nm, float st, JsonDocument sprites, 
+Spark::movement(short nm, float st, std::vector<Glyph_uint16> sprites, 
                 bool b, short offset, char axis, 
                 short minX, short maxX, short minY, short maxY)
 {
@@ -583,7 +589,7 @@ Spark::movement(short nm, float st, JsonDocument sprites,
   if (getTime() < updateVarStartTime(this->startTimeMove, 
                                      this->STT_START_TIME_MOVE))
   {
-    if (this->countFrames < sprites["frames"].size())
+    if (this->countFrames < sprites.size())
     {
       if (axis == 'Y')
         this->posY += offset;
@@ -614,7 +620,7 @@ Spark::movement(short nm, float st, JsonDocument sprites,
       if (axis == 'Y' && (b && y > minY || !b && y < maxY) || 
           axis == 'X' && (b && x > minX || !b && x < maxX))
       {
-        this->graph.drawRect(sprites["frames"][this->countFrames], 3, x, y);
+        this->graph.drawRect({}, sprites[this->countFrames], 3, x, y);
       }
       else
         this->startTimeMove = getTime();
@@ -629,7 +635,8 @@ Spark::movement(short nm, float st, JsonDocument sprites,
 
 // 
 void 
-Spark::animation(short nm, float st, float ci, JsonDocument sprites, 
+Spark::animation(short nm, float st, float ci, 
+                 std::vector<Glyph_uint16> sprites, 
                  bool clearCountFrames, short i, short scale) 
 {
   if (this->startTimeAnim == 0)
@@ -643,13 +650,15 @@ Spark::animation(short nm, float st, float ci, JsonDocument sprites,
     {
       this->startTimeI = getTime(ci);
 
-      if (this->countFrames >= sprites["frames"].size()) 
+      if (this->countFrames >= sprites.size()) 
         this->countFrames = 0;
 
-      if (this->countFrames < sprites["frames"].size())
+      if (this->countFrames < sprites.size())
       {
-        this->graph.drawRect(
-          sprites["frames"][this->countFrames], scale, this->posX, this->posY);
+        short x = this->posX;
+        short y = this->posY;
+
+        this->graph.drawRect({}, sprites[this->countFrames], scale, x, y);
         this->countFrames += i;
       }
     }
@@ -681,175 +690,184 @@ Spark::checkCountLED(void)
 }
 
 // 
-JsonDocument 
-Spark::getJSON(String path, String name)
+std::vector<Glyph_uint16> 
+Spark::getFrames(String path, String name)
 {
-//   JsonDocument sprites = readFile(path);
-//   if (sprites.isNull())
-//   {
-// #if SERIAL_DEBUG
-//     Serial.printf("Не получилось прочитать JSON файл для ф-ии %s\n", name.c_str());
-// #endif
-//   }
-//   return sprites;
+  printMemory();
+  float oldTime = getTime();
+  std::vector<Glyph_uint16> sprites = readFileGlyph(path);
+  Serial.println(getTime() - oldTime);
+  printMemory();
+  if (sprites.empty())
+  {
+#if SERIAL_DEBUG
+    Serial.printf("Не получилось прочитать JSON файл для ф-ии %s\n", name.c_str());
+#endif
+  }
+  return sprites;
 }
 
 // статическая голова 
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgStaticHead(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_STATIC_HEAD)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_STATIC_HEAD)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileStaticHead;
-    this->sprites = this->getJSON(path, "getImgStaticHead");
+    String path       = ROOT_DIR + this->dirImg + this->fileStaticHead;
+    this->sprites     = this->getFrames(path, "getImgStaticHead");
+    this->typeSprites = this->T_SPRITE_STATIC_HEAD;
   }
 
   return this->sprites;
 }
 
 // удивленная статичная голова
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgStaticSurprisedHead(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_STATIC_SURPRISED_HEAD)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_STATIC_SURPRISED_HEAD)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileStaticSurprisedHead;
-    this->sprites = this->getJSON(path, "getImgStaticSurprisedHead");
+    String path       = ROOT_DIR + this->dirImg + this->fileStaticSurprisedHead;
+    this->sprites     = this->getFrames(path, "getImgStaticSurprisedHead");
+    this->typeSprites = this->T_SPRITE_STATIC_SURPRISED_HEAD;
   }
 
   return this->sprites;
 }
 
 // статический хвост
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgStaticTail(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_STATIC_TAIL)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_STATIC_TAIL)
   {
-    JsonDocument tmp;
-    String path           = ROOT_DIR + this->dirImg + this->fileTailIsMoving;
-    this->sprites         = this->getJSON(path, "getImgStaticTail");
-    this->sprites["type"] = (short)this->T_SPRITE_STATIC_TAIL;
+    short n;
+    Glyph_uint16 tmp;
+    String path = ROOT_DIR + this->dirImg + this->fileTailIsMoving;
+    
+    this->sprites     = this->getFrames(path, "getImgStaticTail");
+    this->typeSprites = this->T_SPRITE_STATIC_TAIL;
 
-    short n = random(0, this->sprites["frames"].size());
-    tmp.set(this->sprites["frames"][n]);
-    this->sprites["frames"].clear();
-    this->sprites["frames"].add(tmp);
+    n   = random(0, this->sprites.size());
+    tmp = this->sprites[n];
+
+    this->sprites.clear();
+    this->sprites.push_back(tmp);
   }
 
   return this->sprites;
 }
 
 // выглядывает слева/справа
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgStaticPeeksOut(char lr)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_STATIC_PEEKS_OUT)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_STATIC_PEEKS_OUT)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileStaticPeeksOut;
-    this->sprites = this->getJSON(path, "getImgStaticPeeksOut");
-
-    JsonDocument elm1, elm2;
-    elm1.set(this->sprites["frames"][0]);
-    elm2.set(this->sprites["frames"][1]);
-    this->sprites["frames"].clear();
-    this->sprites["frames"].add(lr == 'L' ? elm1 : elm2);
-    this->sprites["elm1"] = elm1;
-    this->sprites["elm2"] = elm2;
+    String path       = ROOT_DIR + this->dirImg + this->fileStaticPeeksOut;
+    this->sprites     = this->getFrames(path, "getImgStaticPeeksOut");
+    this->typeSprites = this->T_SPRITE_STATIC_PEEKS_OUT;
   }
 
-  this->sprites["frames"].clear();
-  this->sprites["frames"].add(lr == 'L' ? this->sprites["elm1"] : this->sprites["elm2"]);
+  std::vector<Glyph_uint16> tmp;
+  tmp.push_back(lr == 'L' ? this->sprites[0] : this->sprites[1]);
 
   return this->sprites;
 }
 
 // двигающаяся лапа
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgMovingPaw(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_MOVING_PAW)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_MOVING_PAW)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileMovingPaw;
-    this->sprites = this->getJSON(path, "getImgStaticPaw");
+    String path       = ROOT_DIR + this->dirImg + this->fileMovingPaw;
+    this->sprites     = this->getFrames(path, "getImgStaticPaw");
+    this->typeSprites = this->T_SPRITE_MOVING_PAW;
   }
 
   return this->sprites;
 }
 
 // моргает глазами
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgBlinking(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_BLINKING)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_BLINKING)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileBlinking;
-    this->sprites = this->getJSON(path, "getImgBlinking");
+    String path       = ROOT_DIR + this->dirImg + this->fileBlinking;
+    this->sprites     = this->getFrames(path, "getImgBlinking");
+    this->typeSprites = this->T_SPRITE_BLINKING;
   }
 
   return this->sprites;
 }
 
 // осматривается по сторонам
-JsonDocument 
-Spark::getImgLooksAround(short ch)
+std::vector<Glyph_uint16> 
+Spark::getImgLooksAround()
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_LOOKS_AROUND)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_LOOKS_AROUND)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileLooksAround;
-    this->sprites = this->getJSON(path, "getImgLooksAround");
+    String path       = ROOT_DIR + this->dirImg + this->fileLooksAround;
+    this->sprites     = this->getFrames(path, "getImgLooksAround");
+    this->typeSprites = this->T_SPRITE_LOOKS_AROUND;
   }
 
   return this->sprites;
 }
 
 // хвост шевелится
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgTailIsMoving(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_TAIL_IS_MOVING)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_TAIL_IS_MOVING)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileTailIsMoving;
-    this->sprites = this->getJSON(path, "getImgTailIsMoving");
+    String path       = ROOT_DIR + this->dirImg + this->fileTailIsMoving;
+    this->sprites     = this->getFrames(path, "getImgTailIsMoving");
+    this->typeSprites = this->T_SPRITE_TAIL_IS_MOVING;
   }
 
   return this->sprites;
 }
 
-// смена позы - например двигает ушами
-JsonDocument 
-Spark::getImgChangePose(void)
+// двигает ушами
+std::vector<Glyph_uint16> 
+Spark::getImgMovesEars(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_CHANGE_POSE)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_MOVES_EARS)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileChangePose;
-    this->sprites = this->getJSON(path, "getImgChangePose");
+    String path       = ROOT_DIR + this->dirImg + this->fileMovesEars;
+    this->sprites     = this->getFrames(path, "getImgMovesEars");
+    this->typeSprites = this->T_SPRITE_MOVES_EARS;
   }
 
   return this->sprites;
 }
 
 // засыпает
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgFallsSleep(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_FALLS_SLEEP)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_FALLS_SLEEP)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileFallsSleep;
-    this->sprites = this->getJSON(path, "getImgFallsSleep");
+    String path       = ROOT_DIR + this->dirImg + this->fileFallsSleep;
+    this->sprites     = this->getFrames(path, "getImgFallsSleep");
+    this->typeSprites = this->T_SPRITE_FALLS_SLEEP;
   }
 
   return this->sprites;
 }
 
 // спит
-JsonDocument 
+std::vector<Glyph_uint16> 
 Spark::getImgDozing(void)
 {
-  if (this->sprites.isNull() || this->sprites["type"] != this->T_SPRITE_DOZING)
+  if (this->sprites.empty() || this->typeSprites != this->T_SPRITE_DOZING)
   {
-    String path   = ROOT_DIR + this->dirImg + this->fileDozing;
-    this->sprites = this->getJSON(path, "getImgDozing");
+    String path       = ROOT_DIR + this->dirImg + this->fileDozing;
+    this->sprites     = this->getFrames(path, "getImgDozing");
+    this->typeSprites = this->T_SPRITE_DOZING;
   }
 
   return this->sprites;

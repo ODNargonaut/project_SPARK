@@ -10,9 +10,28 @@
 ```txt
 json(
 {
-  "type": -1,
-  "frames":[]
+  "glyphs":
+  [
+    {
+      "rows": 0,
+      "cols": 0,
+      "file": "test.bin"
+    }
+  ]
 })json"
+
+test.bin:
+std::vector<Glyph_uint8> arr = 
+{
+  {
+    {'1',' ','1',' ','1', ...},
+    {'1',' ','1',' ','1', ...},
+    {'1',' ','1',' ','1', ...},
+    ... 
+  }
+};
+
+
 ```
 */
 
@@ -43,7 +62,7 @@ class Spark
   private: char T_SPRITE_BLINKING              = 5;
   private: char T_SPRITE_LOOKS_AROUND          = 6;
   private: char T_SPRITE_TAIL_IS_MOVING        = 7;
-  private: char T_SPRITE_CHANGE_POSE           = 8;
+  private: char T_SPRITE_MOVES_EARS            = 8;
   private: char T_SPRITE_STATIC_TAIL           = 9;
   private: char T_SPRITE_FALLS_SLEEP           = 10;
   private: char T_SPRITE_DOZING                = 11;
@@ -85,8 +104,8 @@ class Spark
   
   private: short pauseMoments = 15;
 
-  private: JsonDocument sprites    = {};
-  private: JsonDocument bufSprites = {};
+  private: char typeSprites = -1;
+  private: std::vector<Glyph_uint16> sprites = {};
 
   private: Graphics graph;
   private: EventTouch* etouch;
@@ -95,16 +114,16 @@ class Spark
   private: String dirImg = "/spark/";
 
   // пути к кадрам
-  private: String fileStaticHead          = "staticHead.json";
-  private: String fileStaticSurprisedHead = "staticSurprisedHead.json";
-  private: String fileStaticPeeksOut      = "staticPeeksOut.json";
-  private: String fileMovingPaw           = "movingPaw.json";
-  private: String fileBlinking            = "blinking.json"; 
-  private: String fileLooksAround         = "looksAround.json";
-  private: String fileTailIsMoving        = "tailIsMoving.json"; 
-  private: String fileChangePose          = "changePose.json";
-  private: String fileFallsSleep          = "fallsSleep.json";
-  private: String fileDozing              = "dozing.json";
+  private: String fileStaticHead          = "StaticHead/staticHead.json";
+  private: String fileStaticSurprisedHead = "StaticSurprisedHead/staticSurprisedHead.json";
+  private: String fileStaticPeeksOut      = "StaticPeeksOut/staticPeeksOut.json";
+  private: String fileMovingPaw           = "MovingPaw/movingPaw.json";
+  private: String fileBlinking            = "Blinking/blinking.json"; 
+  private: String fileLooksAround         = "LooksAround/looksAround.json";
+  private: String fileTailIsMoving        = "TailIsMoving/tailIsMoving.json"; 
+  private: String fileMovesEars           = "MovesEars/movesEars.json";
+  private: String fileFallsSleep          = "FallsSleep/fallsSleep.json";
+  private: String fileDozing              = "Dozing/dozing.json";
 
   // ID кнопок
   private: String BTN_REACTION_TOUCH = "spark__btn_reaction_touch";
@@ -156,14 +175,15 @@ class Spark
   private: void pause(short nm, float st);
 
   /* /// */
-  private: void movement(short nm, float st, JsonDocument sprites, 
+  private: void movement(short nm, float st, std::vector<Glyph_uint16> sprites, 
                          bool up=true, short offsetY=-10, char axis='Y',
                          short minX=0, short maxX=DISPLAY_WIDTH, 
                          short minY=0, short maxY=DISPLAY_HEIGHT);
 
   /* /// */
-  private: void animation(short nm, float st, float ci, JsonDocument sprites, 
-                          bool clearCountFrames=true, short i=1, short scale=3);
+  private: void animation(
+    short nm, float st, float ci, std::vector<Glyph_uint16> sprites, 
+    bool clearCountFrames=true, short i=1, short scale=3);
 
   /* /// */
   private: void animationLED(
@@ -176,40 +196,40 @@ class Spark
   private: bool checkCountLED(void);
 
   /* /// */
-  private: JsonDocument getJSON(String path, String name);
+  private: std::vector<Glyph_uint16> getFrames(String path, String name);
 
   /* статическая голова */
-  private: JsonDocument getImgStaticHead(void);
+  private: std::vector<Glyph_uint16> getImgStaticHead(void);
 
   /* удивленная статичная голова */
-  private: JsonDocument getImgStaticSurprisedHead(void);
+  private: std::vector<Glyph_uint16> getImgStaticSurprisedHead(void);
 
   /* статический хвост */
-  private: JsonDocument getImgStaticTail(void);
+  private: std::vector<Glyph_uint16> getImgStaticTail(void);
 
   /* двигающаяся лапа */
-  private: JsonDocument getImgMovingPaw(void);
+  private: std::vector<Glyph_uint16> getImgMovingPaw(void);
 
   /* моргает глазами */
-  private: JsonDocument getImgBlinking(void);
+  private: std::vector<Glyph_uint16> getImgBlinking(void);
 
   /* осматривается по сторонам */
-  private: JsonDocument getImgLooksAround(short ch=1);
+  private: std::vector<Glyph_uint16> getImgLooksAround();
 
   /* хвост шевелится */
-  private: JsonDocument getImgTailIsMoving(void);
+  private: std::vector<Glyph_uint16> getImgTailIsMoving(void);
 
-  /* смена позы - например двигает ушами */
-  private: JsonDocument getImgChangePose(void);
+  /* двигает ушами */
+  private: std::vector<Glyph_uint16> getImgMovesEars(void);
 
   /* выглядывает слева/справа */
-  private: JsonDocument getImgStaticPeeksOut(char lr='R');
+  private: std::vector<Glyph_uint16> getImgStaticPeeksOut(char lr='R');
 
   /* засыпает */
-  private: JsonDocument getImgFallsSleep(void);
+  private: std::vector<Glyph_uint16> getImgFallsSleep(void);
 
   /* спит */
-  private: JsonDocument getImgDozing(void);
+  private: std::vector<Glyph_uint16> getImgDozing(void);
 };
 
 #endif

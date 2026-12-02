@@ -63,81 +63,10 @@ void setup(void)
   // graph.print("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ", 2, 20, 30, {{255,255,255}});
   // etouch.addEventOn("tt", EVENT_CLICK, DISPLAY_WIDTH-270, 90, {0,218, 0,34});
 
-  obj = GameColorMatching{graph, etouch};
+  obj = Spark{graph, etouch};
 
   ledcAttach(DISPLAY_PIN, 5000, 8);
   setBacklight();
-
-  // char json[] = R"json(
-  // {
-  //   "title": "Привет, я эльфийски пень!"
-  // })json";
-
-  Glyph buf = 
-  {
-    {1,1,1,1,1},
-    {1,1,1,1,1},
-    {0,0,0,0,0},
-    {1,1,1,1,0},
-    {1,1,1,1,0},
-    {1,0,0,0,0},
-    {0,1,1,1,0},
-    {0,1,1,1,0},
-    {1,0,0,0,0}
-  };
-  Glyph gl;
-  String path = "/spark/test.json";
-  JsonDocument tmp;
-  // DeserializationError err = deserializeJson(tmp, json);
-
-  /* Проверка файла на существование */
-  // if (exsitsFile(path))
-  //   Serial.println("Файл существует!");
-  // else
-  //   Serial.println("его нет!");
-
-  /* Записать JSON */
-  // if (!err && writeFileJSON(path, tmp))
-  //   Serial.println("Данные записаны!");
-  // else
-  //   Serial.println("Не получилось записать данные...");
-
-  /* Записать Двоичный файл */
-  // if (writeFileGlyph(path, "/spark/", buf))
-  //   Serial.println("Данные записаны!");
-  // else
-  //   Serial.println("Не получилось записать данные...");
-
-  /* Прочитать JSON */
-  // if (!(tmp = readFileJSON(path)).isNull()) //  && tmp["title"].is<const char*>()
-  // {
-  //   Serial.println((String)tmp["rows"]);
-  //   Serial.println((String)tmp["cols"]);
-  //   Serial.println((String)tmp["file"]);
-  // }
-  // else
-  //   Serial.println("Пусто...");
-
-  /* Прочитать Двоичный файл */
-  if (!(gl = readFileGlyph(path)).empty())
-  {
-    for (short r = 0; r < gl.size(); r++)
-    {
-      for (short c = 0; c < gl[0].size(); c++)
-         Serial.print(gl[r][c]);
-      Serial.println();
-    }
-  }
-  else 
-    Serial.println("Пусто...");
-
-
-  // if (rmdir(String("/spark")))
-  //   Serial.println("Файл удален");
-  // else 
-  //   Serial.println("Не получилось удалить файл");
-
-  showFilesDir("/spark");
 }
 
 // 
@@ -256,6 +185,6 @@ void loop(void)
 
   if (!std::holds_alternative<std::monostate>(obj))
   {
-    std::get<GameColorMatching>(obj).view(td);
+    std::get<Spark>(obj).view(td);
   }
 }

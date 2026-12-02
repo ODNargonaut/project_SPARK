@@ -6,7 +6,7 @@
 /* === RU === */
 
 // ru - Аа
-static Glyph ru_208144({
+static Glyph_uint8 ru_208144({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,1},
@@ -17,7 +17,7 @@ static Glyph ru_208144({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208176({
+static Glyph_uint8 ru_208176({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -30,7 +30,7 @@ static Glyph ru_208176({
 });
 
 // ru - Бб
-static Glyph ru_208145({
+static Glyph_uint8 ru_208145({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -41,7 +41,7 @@ static Glyph ru_208145({
   {0,1,1,1,0},
   {1,0,0,0,0}
 });
-static Glyph ru_208177({
+static Glyph_uint8 ru_208177({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -54,7 +54,7 @@ static Glyph ru_208177({
 });
 
 // ru - Вв
-static Glyph ru_208146({
+static Glyph_uint8 ru_208146({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,0},
@@ -65,7 +65,7 @@ static Glyph ru_208146({
   {0,1,1,1,0},
   {1,0,0,0,0}
 });
-static Glyph ru_208178({
+static Glyph_uint8 ru_208178({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -78,7 +78,7 @@ static Glyph ru_208178({
 });
 
 // ru - Гг
-static Glyph ru_208147({
+static Glyph_uint8 ru_208147({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -89,7 +89,7 @@ static Glyph ru_208147({
   {1,1,1,1,0},
   {1,1,1,1,0}
 });
-static Glyph ru_208179({
+static Glyph_uint8 ru_208179({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -102,7 +102,7 @@ static Glyph ru_208179({
 });
 
 // ru - Дд
-static Glyph ru_208148({
+static Glyph_uint8 ru_208148({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -113,7 +113,7 @@ static Glyph ru_208148({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208180({
+static Glyph_uint8 ru_208180({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -126,7 +126,7 @@ static Glyph ru_208180({
 });
 
 // ru - Ее
-static Glyph ru_208149({
+static Glyph_uint8 ru_208149({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -137,7 +137,7 @@ static Glyph ru_208149({
   {1,1,1,1,0},
   {0,0,0,0,0}
 });
-static Glyph ru_208181({
+static Glyph_uint8 ru_208181({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -150,7 +150,7 @@ static Glyph ru_208181({
 });
 
 // ru - Ёё
-static Glyph ru_208129({
+static Glyph_uint8 ru_208129({
   {1,0,1,0,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -161,7 +161,7 @@ static Glyph ru_208129({
   {1,1,1,1,0},
   {0,0,0,0,0}
 });
-static Glyph ru_209145({
+static Glyph_uint8 ru_209145({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,1,1,0},
@@ -174,7 +174,7 @@ static Glyph ru_209145({
 });
 
 // ru - Жж
-static Glyph ru_208150({
+static Glyph_uint8 ru_208150({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,0,1,0},
@@ -185,7 +185,7 @@ static Glyph ru_208150({
   {0,1,0,1,0},
   {0,1,0,1,0}
 });
-static Glyph ru_208182({
+static Glyph_uint8 ru_208182({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -198,7 +198,7 @@ static Glyph ru_208182({
 });
 
 // ru - Зз
-static Glyph ru_208151({
+static Glyph_uint8 ru_208151({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -209,7 +209,7 @@ static Glyph ru_208151({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph ru_208183({
+static Glyph_uint8 ru_208183({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -222,7 +222,7 @@ static Glyph ru_208183({
 });
 
 // ru - Ии
-static Glyph ru_208152({
+static Glyph_uint8 ru_208152({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -233,7 +233,7 @@ static Glyph ru_208152({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208184({
+static Glyph_uint8 ru_208184({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -246,7 +246,7 @@ static Glyph ru_208184({
 });
 
 // ru - Йй
-static Glyph ru_208153({
+static Glyph_uint8 ru_208153({
   {1,0,1,0,1},
   {1,1,0,1,1},
   {0,1,1,1,0},
@@ -257,7 +257,7 @@ static Glyph ru_208153({
   {0,1,1,0,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208185({
+static Glyph_uint8 ru_208185({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -270,7 +270,7 @@ static Glyph ru_208185({
 });
 
 // ru - Кк
-static Glyph ru_208154({
+static Glyph_uint8 ru_208154({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -281,7 +281,7 @@ static Glyph ru_208154({
   {1,0,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208186({
+static Glyph_uint8 ru_208186({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -294,7 +294,7 @@ static Glyph ru_208186({
 });
 
 // ru - Лл
-static Glyph ru_208155({
+static Glyph_uint8 ru_208155({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,1},
@@ -305,7 +305,7 @@ static Glyph ru_208155({
   {0,1,1,0,1},
   {0,1,1,1,0}
 });
-static Glyph ru_208187({
+static Glyph_uint8 ru_208187({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -318,7 +318,7 @@ static Glyph ru_208187({
 });
 
 // ru - Мм
-static Glyph ru_208156({
+static Glyph_uint8 ru_208156({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -329,7 +329,7 @@ static Glyph ru_208156({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208188({
+static Glyph_uint8 ru_208188({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -342,7 +342,7 @@ static Glyph ru_208188({
 });
 
 // ru - Нн
-static Glyph ru_208157({
+static Glyph_uint8 ru_208157({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -353,7 +353,7 @@ static Glyph ru_208157({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208189({
+static Glyph_uint8 ru_208189({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -366,7 +366,7 @@ static Glyph ru_208189({
 });
 
 // ru - Оо
-static Glyph ru_208158({
+static Glyph_uint8 ru_208158({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -377,7 +377,7 @@ static Glyph ru_208158({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph ru_208190({
+static Glyph_uint8 ru_208190({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -390,7 +390,7 @@ static Glyph ru_208190({
 });
 
 // ru - Пп
-static Glyph ru_208159({
+static Glyph_uint8 ru_208159({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -401,7 +401,7 @@ static Glyph ru_208159({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_208191({
+static Glyph_uint8 ru_208191({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -414,7 +414,7 @@ static Glyph ru_208191({
 });
 
 // ru - Рр
-static Glyph ru_208160({
+static Glyph_uint8 ru_208160({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,0},
@@ -425,7 +425,7 @@ static Glyph ru_208160({
   {1,1,1,1,0},
   {1,1,1,1,0}
 });
-static Glyph ru_209128({
+static Glyph_uint8 ru_209128({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -438,7 +438,7 @@ static Glyph ru_209128({
 });
 
 // ru - Сс
-static Glyph ru_208161({
+static Glyph_uint8 ru_208161({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -449,7 +449,7 @@ static Glyph ru_208161({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph ru_209129({
+static Glyph_uint8 ru_209129({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -462,7 +462,7 @@ static Glyph ru_209129({
 });
 
 // ru - Тт
-static Glyph ru_208162({
+static Glyph_uint8 ru_208162({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -473,7 +473,7 @@ static Glyph ru_208162({
   {1,1,0,1,1},
   {1,1,0,1,1}
 });
-static Glyph ru_209130({
+static Glyph_uint8 ru_209130({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -486,7 +486,7 @@ static Glyph ru_209130({
 });
 
 // ru - Уу
-static Glyph ru_208163({
+static Glyph_uint8 ru_208163({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -497,7 +497,7 @@ static Glyph ru_208163({
   {0,1,1,1,1},
   {0,0,0,0,1}
 });
-static Glyph ru_209131({
+static Glyph_uint8 ru_209131({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -510,7 +510,7 @@ static Glyph ru_209131({
 });
 
 // ru - Фф
-static Glyph ru_208164({
+static Glyph_uint8 ru_208164({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -521,7 +521,7 @@ static Glyph ru_208164({
   {1,1,0,1,1},
   {1,1,0,1,1}
 });
-static Glyph ru_209132({
+static Glyph_uint8 ru_209132({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -534,7 +534,7 @@ static Glyph ru_209132({
 });
 
 // ru - Хх
-static Glyph ru_208165({
+static Glyph_uint8 ru_208165({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -545,7 +545,7 @@ static Glyph ru_208165({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph ru_209133({
+static Glyph_uint8 ru_209133({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -558,7 +558,7 @@ static Glyph ru_209133({
 });
 
 // ru - Цц
-static Glyph ru_208166({
+static Glyph_uint8 ru_208166({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,1,1,0},
@@ -569,7 +569,7 @@ static Glyph ru_208166({
   {0,0,0,0,0},
   {0,1,1,1,1}
 });
-static Glyph ru_209134({
+static Glyph_uint8 ru_209134({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -582,7 +582,7 @@ static Glyph ru_209134({
 });
 
 // ru - Чч
-static Glyph ru_208167({
+static Glyph_uint8 ru_208167({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -593,7 +593,7 @@ static Glyph ru_208167({
   {0,1,1,1,1},
   {0,1,1,1,1}
 });
-static Glyph ru_209135({
+static Glyph_uint8 ru_209135({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -606,7 +606,7 @@ static Glyph ru_209135({
 });
 
 // ru - Шш
-static Glyph ru_208168({
+static Glyph_uint8 ru_208168({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,0,1,0},
@@ -617,7 +617,7 @@ static Glyph ru_208168({
   {0,1,0,1,0},
   {0,0,0,0,0}
 });
-static Glyph ru_209136({
+static Glyph_uint8 ru_209136({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -630,7 +630,7 @@ static Glyph ru_209136({
 });
 
 // ru - Щщ
-static Glyph ru_208169({
+static Glyph_uint8 ru_208169({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,0,1,0},
@@ -641,7 +641,7 @@ static Glyph ru_208169({
   {0,0,0,0,0},
   {0,1,1,1,1}
 });
-static Glyph ru_209137({
+static Glyph_uint8 ru_209137({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -654,7 +654,7 @@ static Glyph ru_209137({
 });
 
 // ru - Ъъ
-static Glyph ru_208170({
+static Glyph_uint8 ru_208170({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -665,7 +665,7 @@ static Glyph ru_208170({
   {0,1,1,0,1},
   {1,0,0,0,1}
 });
-static Glyph ru_209138({
+static Glyph_uint8 ru_209138({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -678,7 +678,7 @@ static Glyph ru_209138({
 });
 
 // ru - Ыы
-static Glyph ru_208171({
+static Glyph_uint8 ru_208171({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -689,7 +689,7 @@ static Glyph ru_208171({
   {0,1,0,1,0},
   {0,1,0,0,0}
 });
-static Glyph ru_209139({
+static Glyph_uint8 ru_209139({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -702,7 +702,7 @@ static Glyph ru_209139({
 });
 
 // ru - Ьь
-static Glyph ru_208172({
+static Glyph_uint8 ru_208172({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,0},
@@ -713,7 +713,7 @@ static Glyph ru_208172({
   {1,0,1,1,0},
   {1,1,0,0,0}
 });
-static Glyph ru_209140({
+static Glyph_uint8 ru_209140({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -726,7 +726,7 @@ static Glyph ru_209140({
 });
 
 // ru - Ээ
-static Glyph ru_208173({
+static Glyph_uint8 ru_208173({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -737,7 +737,7 @@ static Glyph ru_208173({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph ru_209141({
+static Glyph_uint8 ru_209141({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -750,7 +750,7 @@ static Glyph ru_209141({
 });
 
 // ru - Юю
-static Glyph ru_208174({
+static Glyph_uint8 ru_208174({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,1,1,0},
@@ -761,7 +761,7 @@ static Glyph ru_208174({
   {0,1,0,1,0},
   {1,0,1,1,0}
 });
-static Glyph ru_209142({
+static Glyph_uint8 ru_209142({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -774,7 +774,7 @@ static Glyph ru_209142({
 });
 
 // ru - Яя
-static Glyph ru_208175({
+static Glyph_uint8 ru_208175({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,1},
@@ -785,7 +785,7 @@ static Glyph ru_208175({
   {0,1,1,0,1},
   {0,1,1,1,0}
 });
-static Glyph ru_209143({
+static Glyph_uint8 ru_209143({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -801,7 +801,7 @@ static Glyph ru_209143({
 /* === EN === */
 
 // en - Aa
-static Glyph en_Aa_65({
+static Glyph_uint8 en_Aa_65({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,1},
@@ -812,7 +812,7 @@ static Glyph en_Aa_65({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph en_Aa_97({
+static Glyph_uint8 en_Aa_97({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -825,7 +825,7 @@ static Glyph en_Aa_97({
 });
 
 // en - Bb
-static Glyph en_Bb_66({
+static Glyph_uint8 en_Bb_66({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,0},
@@ -836,7 +836,7 @@ static Glyph en_Bb_66({
   {0,1,1,1,0},
   {1,0,0,0,0}
 });
-static Glyph en_Bb_98({
+static Glyph_uint8 en_Bb_98({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -849,7 +849,7 @@ static Glyph en_Bb_98({
 });
 
 // en - Cc
-static Glyph en_Cc_67({
+static Glyph_uint8 en_Cc_67({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -860,7 +860,7 @@ static Glyph en_Cc_67({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph en_Cc_99({
+static Glyph_uint8 en_Cc_99({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -873,7 +873,7 @@ static Glyph en_Cc_99({
 });
 
 // en - Dd
-static Glyph en_Dd_68({
+static Glyph_uint8 en_Dd_68({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,0},
@@ -884,7 +884,7 @@ static Glyph en_Dd_68({
   {0,1,1,1,0},
   {1,0,0,0,0}
 });
-static Glyph en_Dd_100({
+static Glyph_uint8 en_Dd_100({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -897,7 +897,7 @@ static Glyph en_Dd_100({
 });
 
 // en - Ee
-static Glyph en_Ee_69({
+static Glyph_uint8 en_Ee_69({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -908,7 +908,7 @@ static Glyph en_Ee_69({
   {1,1,1,1,0},
   {0,0,0,0,0}
 });
-static Glyph en_Ee_101({
+static Glyph_uint8 en_Ee_101({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -921,7 +921,7 @@ static Glyph en_Ee_101({
 });
 
 // en - Ff
-static Glyph en_Ff_70({
+static Glyph_uint8 en_Ff_70({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -932,7 +932,7 @@ static Glyph en_Ff_70({
   {1,1,1,1,0},
   {1,1,1,1,0}
 });
-static Glyph en_Ff_102({
+static Glyph_uint8 en_Ff_102({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -945,7 +945,7 @@ static Glyph en_Ff_102({
 });
 
 // en - Gg
-static Glyph en_Gg_71({
+static Glyph_uint8 en_Gg_71({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -956,7 +956,7 @@ static Glyph en_Gg_71({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph en_Gg_103({
+static Glyph_uint8 en_Gg_103({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -969,7 +969,7 @@ static Glyph en_Gg_103({
 });
 
 // en - Hh
-static Glyph en_Hh_72({
+static Glyph_uint8 en_Hh_72({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -980,7 +980,7 @@ static Glyph en_Hh_72({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph en_Hh_104({
+static Glyph_uint8 en_Hh_104({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -993,7 +993,7 @@ static Glyph en_Hh_104({
 });
 
 // en - Ii
-static Glyph en_Ii_73({
+static Glyph_uint8 en_Ii_73({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1004,7 +1004,7 @@ static Glyph en_Ii_73({
   {1,1,0,1,1},
   {1,0,0,0,1}
 });
-static Glyph en_Ii_105({
+static Glyph_uint8 en_Ii_105({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1017,7 +1017,7 @@ static Glyph en_Ii_105({
 });
 
 // en - Jj
-static Glyph en_Jj_74({
+static Glyph_uint8 en_Jj_74({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,1,1,1},
@@ -1028,7 +1028,7 @@ static Glyph en_Jj_74({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph en_Jj_106({
+static Glyph_uint8 en_Jj_106({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1041,7 +1041,7 @@ static Glyph en_Jj_106({
 });
 
 // en - Kk
-static Glyph en_Kk_75({
+static Glyph_uint8 en_Kk_75({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1052,7 +1052,7 @@ static Glyph en_Kk_75({
   {1,0,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph en_Kk_107({
+static Glyph_uint8 en_Kk_107({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1065,7 +1065,7 @@ static Glyph en_Kk_107({
 });
 
 // en - Ll
-static Glyph en_Ll_76({
+static Glyph_uint8 en_Ll_76({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,0},
@@ -1076,7 +1076,7 @@ static Glyph en_Ll_76({
   {1,1,1,1,0},
   {0,0,0,0,0}
 });
-static Glyph en_Ll_108({
+static Glyph_uint8 en_Ll_108({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1089,7 +1089,7 @@ static Glyph en_Ll_108({
 });
 
 // en - Mm
-static Glyph n_Mm_77({
+static Glyph_uint8 n_Mm_77({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1100,7 +1100,7 @@ static Glyph n_Mm_77({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph n_Mm_109({
+static Glyph_uint8 n_Mm_109({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1113,7 +1113,7 @@ static Glyph n_Mm_109({
 });
 
 // en - Nn
-static Glyph en_Nn_78({
+static Glyph_uint8 en_Nn_78({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1124,7 +1124,7 @@ static Glyph en_Nn_78({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph en_Nn_110({
+static Glyph_uint8 en_Nn_110({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1137,7 +1137,7 @@ static Glyph en_Nn_110({
 });
 
 // en - Oo
-static Glyph en_Oo_79({
+static Glyph_uint8 en_Oo_79({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1148,7 +1148,7 @@ static Glyph en_Oo_79({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph en_Oo_111({
+static Glyph_uint8 en_Oo_111({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1161,7 +1161,7 @@ static Glyph en_Oo_111({
 });
 
 // en - Pp
-static Glyph en_Pp_80({
+static Glyph_uint8 en_Pp_80({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,0},
@@ -1172,7 +1172,7 @@ static Glyph en_Pp_80({
   {1,1,1,1,0},
   {1,1,1,1,0}
 });
-static Glyph en_Pp_112({
+static Glyph_uint8 en_Pp_112({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1185,7 +1185,7 @@ static Glyph en_Pp_112({
 });
 
 // en - Qq
-static Glyph n_Qq_81({
+static Glyph_uint8 n_Qq_81({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1196,7 +1196,7 @@ static Glyph n_Qq_81({
   {1,0,1,1,0},
   {0,1,0,0,1}
 });
-static Glyph n_Qq_113({
+static Glyph_uint8 n_Qq_113({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1209,7 +1209,7 @@ static Glyph n_Qq_113({
 });
 
 // en - Rr
-static Glyph en_Rr_82({
+static Glyph_uint8 en_Rr_82({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,0},
@@ -1220,7 +1220,7 @@ static Glyph en_Rr_82({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph en_Rr_114({
+static Glyph_uint8 en_Rr_114({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1233,7 +1233,7 @@ static Glyph en_Rr_114({
 });
 
 // en - Ss
-static Glyph en_Ss_83({
+static Glyph_uint8 en_Ss_83({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1244,7 +1244,7 @@ static Glyph en_Ss_83({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph en_Ss_115({
+static Glyph_uint8 en_Ss_115({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1257,7 +1257,7 @@ static Glyph en_Ss_115({
 });
 
 // en - Tt
-static Glyph en_Tt_84({
+static Glyph_uint8 en_Tt_84({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -1268,7 +1268,7 @@ static Glyph en_Tt_84({
   {1,1,0,1,1},
   {1,1,0,1,1}
 });
-static Glyph en_Tt_116({
+static Glyph_uint8 en_Tt_116({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1281,7 +1281,7 @@ static Glyph en_Tt_116({
 });
 
 // en - Uu
-static Glyph en_Uu_85({
+static Glyph_uint8 en_Uu_85({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1292,7 +1292,7 @@ static Glyph en_Uu_85({
   {0,1,1,1,0},
   {1,0,0,0,1}
 });
-static Glyph en_Uu_117({
+static Glyph_uint8 en_Uu_117({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1305,7 +1305,7 @@ static Glyph en_Uu_117({
 });
 
 // en - Vv
-static Glyph en_Vv_86({
+static Glyph_uint8 en_Vv_86({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1316,7 +1316,7 @@ static Glyph en_Vv_86({
   {1,0,1,0,1},
   {1,1,0,1,1}
 });
-static Glyph en_Vv_118({
+static Glyph_uint8 en_Vv_118({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1329,7 +1329,7 @@ static Glyph en_Vv_118({
 });
 
 // en - Ww
-static Glyph en_Ww_87({
+static Glyph_uint8 en_Ww_87({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1340,7 +1340,7 @@ static Glyph en_Ww_87({
   {0,1,0,1,0},
   {1,0,1,0,1}
 });
-static Glyph en_Ww_119({
+static Glyph_uint8 en_Ww_119({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1353,7 +1353,7 @@ static Glyph en_Ww_119({
 });
 
 // en - Xx
-static Glyph en_Xx_88({
+static Glyph_uint8 en_Xx_88({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1364,7 +1364,7 @@ static Glyph en_Xx_88({
   {0,1,1,1,0},
   {0,1,1,1,0}
 });
-static Glyph en_Xx_120({
+static Glyph_uint8 en_Xx_120({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1377,7 +1377,7 @@ static Glyph en_Xx_120({
 });
 
 // en - Yy
-static Glyph en_Yy_89({
+static Glyph_uint8 en_Yy_89({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,1,1,1,0},
@@ -1388,7 +1388,7 @@ static Glyph en_Yy_89({
   {1,1,0,1,1},
   {1,1,0,1,1}
 });
-static Glyph en_Yy_121({
+static Glyph_uint8 en_Yy_121({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1401,7 +1401,7 @@ static Glyph en_Yy_121({
 });
 
 // en - Zz
-static Glyph en_Zz_90({
+static Glyph_uint8 en_Zz_90({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -1412,7 +1412,7 @@ static Glyph en_Zz_90({
   {1,1,1,1,0},
   {0,0,0,0,0}
 });
-static Glyph en_Zz_122({
+static Glyph_uint8 en_Zz_122({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1428,7 +1428,7 @@ static Glyph en_Zz_122({
 /* === Digits === */
 
 // digit - 0
-static Glyph digit_0_48({
+static Glyph_uint8 digit_0_48({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1441,7 +1441,7 @@ static Glyph digit_0_48({
 });
 
 // digit - 1
-static Glyph digit_1_49({
+static Glyph_uint8 digit_1_49({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,0,1,1},
@@ -1454,7 +1454,7 @@ static Glyph digit_1_49({
 });
 
 // digit - 2
-static Glyph digit_2_50({
+static Glyph_uint8 digit_2_50({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1467,7 +1467,7 @@ static Glyph digit_2_50({
 });
 
 // digit - 3
-static Glyph digit_3_51({
+static Glyph_uint8 digit_3_51({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1480,7 +1480,7 @@ static Glyph digit_3_51({
 });
 
 // digit - 4
-static Glyph digit_4_52({
+static Glyph_uint8 digit_4_52({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,1,1,1},
@@ -1493,7 +1493,7 @@ static Glyph digit_4_52({
 });
 
 // digit - 5
-static Glyph digit_5_53({
+static Glyph_uint8 digit_5_53({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -1506,7 +1506,7 @@ static Glyph digit_5_53({
 });
 
 // digit - 6
-static Glyph digit_6_54({
+static Glyph_uint8 digit_6_54({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1519,7 +1519,7 @@ static Glyph digit_6_54({
 });
 
 // digit - 7
-static Glyph digit_7_55({
+static Glyph_uint8 digit_7_55({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {0,0,0,0,0},
@@ -1532,7 +1532,7 @@ static Glyph digit_7_55({
 });
 
 // digit - 8
-static Glyph digit_8_56({
+static Glyph_uint8 digit_8_56({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1545,7 +1545,7 @@ static Glyph digit_8_56({
 });
 
 // digit - 9
-static Glyph digit_9_57({
+static Glyph_uint8 digit_9_57({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1561,7 +1561,7 @@ static Glyph digit_9_57({
 /* === Puncts === */
 
 // punct - ! (восклицательный_знак)
-static Glyph punct_33({
+static Glyph_uint8 punct_33({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,0,1,1},
@@ -1574,7 +1574,7 @@ static Glyph punct_33({
 });
 
 // punct - " (двойная_кавычка)
-static Glyph punct_34({
+static Glyph_uint8 punct_34({
   {1,1,1,1,1},
   {1,0,1,0,1},
   {1,0,1,0,1},
@@ -1587,7 +1587,7 @@ static Glyph punct_34({
 });
 
 // punct - # (хештек)
-static Glyph punct_35({
+static Glyph_uint8 punct_35({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1600,7 +1600,7 @@ static Glyph punct_35({
 });
 
 // punct - $ (доллар)
-static Glyph punct_36({
+static Glyph_uint8 punct_36({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1613,7 +1613,7 @@ static Glyph punct_36({
 });
 
 // punct - % (процент)
-static Glyph punct_37({
+static Glyph_uint8 punct_37({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,0,0},
@@ -1626,7 +1626,7 @@ static Glyph punct_37({
 });
 
 // punct - & (амперсанд)
-static Glyph punct_38({
+static Glyph_uint8 punct_38({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,0,0,1},
@@ -1639,7 +1639,7 @@ static Glyph punct_38({
 });
 
 // punct - ' (ординарная_ковычка)
-static Glyph punct_39({
+static Glyph_uint8 punct_39({
   {1,1,1,1,1},
   {1,1,0,1,1},
   {1,1,0,1,1},
@@ -1652,7 +1652,7 @@ static Glyph punct_39({
 });
 
 // punct - ( (открывающая_круглая_скобка)
-static Glyph punct_40({
+static Glyph_uint8 punct_40({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,0,1,1},
@@ -1665,7 +1665,7 @@ static Glyph punct_40({
 });
 
 // punct - ) (закрывающая_круглая_скобка)
-static Glyph punct_41({
+static Glyph_uint8 punct_41({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,0,1,1},
@@ -1678,7 +1678,7 @@ static Glyph punct_41({
 });
 
 // punct - * (звездочка)
-static Glyph punct_42({
+static Glyph_uint8 punct_42({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,1,0,1},
@@ -1691,7 +1691,7 @@ static Glyph punct_42({
 });
 
 // punct - + (плюс)
-static Glyph punct_43({
+static Glyph_uint8 punct_43({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1704,7 +1704,7 @@ static Glyph punct_43({
 });
 
 // punct - , (запятая)
-static Glyph punct_44({
+static Glyph_uint8 punct_44({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1717,7 +1717,7 @@ static Glyph punct_44({
 });
 
 // punct - - (тире)
-static Glyph punct_45({
+static Glyph_uint8 punct_45({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1730,7 +1730,7 @@ static Glyph punct_45({
 });
 
 // punct - . (точка)
-static Glyph punct_46({
+static Glyph_uint8 punct_46({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1743,7 +1743,7 @@ static Glyph punct_46({
 });
 
 // punct - / (слеш)
-static Glyph punct_47({
+static Glyph_uint8 punct_47({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1756,7 +1756,7 @@ static Glyph punct_47({
 });
 
 // punct - : (двоеточие)
-static Glyph punct_58({
+static Glyph_uint8 punct_58({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1769,7 +1769,7 @@ static Glyph punct_58({
 });
 
 // punct - ; (точка_с_запятой)
-static Glyph punct_59({
+static Glyph_uint8 punct_59({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1782,7 +1782,7 @@ static Glyph punct_59({
 });
 
 // punct - < (открывающая_угольная_скобка)
-static Glyph punct_60({
+static Glyph_uint8 punct_60({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1795,7 +1795,7 @@ static Glyph punct_60({
 });
 
 // punct - = (равно)
-static Glyph punct_61({
+static Glyph_uint8 punct_61({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1808,7 +1808,7 @@ static Glyph punct_61({
 });
 
 // punct - > (закрывающая_угольная_скобка)
-static Glyph punct_62({
+static Glyph_uint8 punct_62({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1821,7 +1821,7 @@ static Glyph punct_62({
 });
 
 // punct - ? (вопросительный_знак)
-static Glyph punct_63({
+static Glyph_uint8 punct_63({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1834,7 +1834,7 @@ static Glyph punct_63({
 });
 
 // punct - @ (узел)
-static Glyph punct_64({
+static Glyph_uint8 punct_64({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1847,7 +1847,7 @@ static Glyph punct_64({
 });
 
 // punct - [ (открывающая_квадратная_скобка)
-static Glyph punct_91({
+static Glyph_uint8 punct_91({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1860,7 +1860,7 @@ static Glyph punct_91({
 });
 
 /* punct - \ (обратный_слеш) */
-static Glyph punct_92({
+static Glyph_uint8 punct_92({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1873,7 +1873,7 @@ static Glyph punct_92({
 });
 
 // punct - ] (закрывающая_квадратная_скобка)
-static Glyph punct_93({
+static Glyph_uint8 punct_93({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,0,1},
@@ -1886,7 +1886,7 @@ static Glyph punct_93({
 });
 
 // punct - ^ (степень)
-static Glyph punct_94({
+static Glyph_uint8 punct_94({
   {1,1,1,1,1},
   {1,1,0,1,1},
   {1,0,1,0,1},
@@ -1899,7 +1899,7 @@ static Glyph punct_94({
 });
 
 // punct - _ (нижнее_подчеркивание)
-static Glyph punct_95({
+static Glyph_uint8 punct_95({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1912,7 +1912,7 @@ static Glyph punct_95({
 });
 
 // punct - ` (опостров)
-static Glyph punct_96({
+static Glyph_uint8 punct_96({
   {1,1,1,1,1},
   {1,1,1,0,1},
   {1,1,0,1,1},
@@ -1925,7 +1925,7 @@ static Glyph punct_96({
 });
 
 // punct - { (открывающая_фигурная_скобка)
-static Glyph punct_123({
+static Glyph_uint8 punct_123({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,0,0,1,1},
@@ -1938,7 +1938,7 @@ static Glyph punct_123({
 });
 
 // punct - | (прямой_слеш)
-static Glyph punct_124({
+static Glyph_uint8 punct_124({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,1,1,1},
@@ -1951,7 +1951,7 @@ static Glyph punct_124({
 });
 
 // punct - } (закрывающая_фигурная_скобка)
-static Glyph punct_125({
+static Glyph_uint8 punct_125({
   {1,1,1,1,1},
   {1,1,1,1,1},
   {1,1,0,0,1},
@@ -1964,7 +1964,7 @@ static Glyph punct_125({
 });
 
 // punct - ~ (тильда)
-static Glyph punct_126({
+static Glyph_uint8 punct_126({
   {1,1,1,1,1},
   {1,0,1,0,1},
   {1,1,0,1,0},
@@ -1978,10 +1978,10 @@ static Glyph punct_126({
 
 
 // 
-Glyph 
+Glyph_uint8 
 Chars::getChar(short code1, short code2)
 {
-  Glyph tmp;
+  Glyph_uint8 tmp;
   String code = "";
 
   if (code1 != -1) code += String(code1);

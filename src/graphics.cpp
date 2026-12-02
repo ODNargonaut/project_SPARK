@@ -34,50 +34,40 @@ Graphics::init(void)
 unsigned int  
 Graphics::setColorBackground(unsigned int color)
 {
-  unsigned int tmp    = this->colorBackground;
+  unsigned int tmp      = this->colorBackground;
   this->colorBackground = color;
   return tmp;
 }
 
 // 
 void 
-Graphics::drawPixel(JsonArray frame,
+Graphics::drawPixel(Glyph_uint8 frame8, Glyph_uint16 frame16, 
   short offsetX, short offsetY, int color, bool clear)
 {
-  if (frame.isNull()) return;
+  bool f8  = !frame8.empty();
+  bool f16 = !frame16.empty();
+
+  if (!f8 && !f16) return;
   
   short x, y;
-
-  // if (clearOldFrame && oldFrame.isNull())
-  // {
-  //   for (y = 0; y < oldFrame.size(); y++)
-  //   {
-  //     JsonArray line = oldFrame[y];
-  //     for (x = 0; x < line.size(); x++)
-  //       gfx->drawPixel(x + offsetX, y + offsetY, this->colorBackground);
-  //   }
-
-  //   oldFrame.clear();
-  // }
-
-  // if (oldFrame.isNull() || !clearOldFrame)
-  // {
-  //  oldFrame     = frame;
-  //  saveOldFrame = true;
-  // }
 
   if (clear)
     this->fillScreen(this->colorBackground);
 
-  for (y = 0; y < frame.size(); y++)
+  for (y = 0; y < (f8?frame8.size():frame16.size()); y++)
   {
-    JsonArray line = frame[y];
-    for (x = 0; x < line.size(); x++)
-    {
-      int color = this->colorBackground;
+    std::vector<unsigned char>  line8;
+    std::vector<unsigned short> line16;
+    
+    if (f8)  line8  = frame8[y];
+    if (f16) line16 = frame16[y];
 
-      if (line[x] != 1)
-        color = (color == -1 ? line[x] : color);
+    for (x = 0; x < (f8?line8.size():line16.size()); x++)
+    {
+      unsigned int color = this->colorBackground;
+
+      if ((f8?line8[x]:line16[x]) != 1)
+        color = (color == V_NULL ? (f8?line8[x]:line16[x]) : color);
 
       this->gfx->drawPixel(
         x + (DISPLAY_WIDTH - offsetX), 
@@ -89,102 +79,33 @@ Graphics::drawPixel(JsonArray frame,
 
 // 
 void 
-Graphics::drawRect(JsonArray frame, 
+Graphics::drawRect(Glyph_uint8 frame8, Glyph_uint16 frame16, 
   short scale, short offsetX, short offsetY, int color, bool clear)
 {
-  if (frame.isNull()) return;
+  bool f8  = !frame8.empty();
+  bool f16 = !frame16.empty();
+
+  if (!f8 && !f16) return;
 
   short x, y;
-
-  // if (clearOldFrame && oldFrame.isNull())
-  // {
-  //   for (y = 0; y < oldFrame.size(); y++)
-  //   {
-  //     JsonArray line = oldFrame[y];
-  //     for (x = 0; x < line.size(); x++)
-  //     {
-  //       gfx->drawRect(
-  //         x * scale + offsetX, 
-  //         y * scale + offsetY, 
-  //         scale, scale, this->colorBackground);
-  //     }
-  //   }
-
-  //   oldFrame.clear();
-  // }
-
-  // if (oldFrame.isNull() || !clearOldFrame)
-  // {
-  //   oldFrame     = frame;
-  //   saveOldFrame = true;
-  // }
 
   if (clear)
     this->fillScreen(this->colorBackground);
 
-  for (y = 0; y < frame.size(); y++)
+  for (y = 0; y < (f8?frame8.size():frame16.size()); y++)
   {
-    JsonArray line = frame[y];
-    for (x = 0; x < line.size(); x++)
+    std::vector<unsigned char>  line8;
+    std::vector<unsigned short> line16;
+
+    if (f8)  line8  = frame8[y];
+    if (f16) line16 = frame16[y];
+
+    for (x = 0; x < (f8?line8.size():line16.size()); x++)
     {
-      int colorCh = (int)this->colorBackground;
+      unsigned int colorCh = this->colorBackground;
 
-      if (line[x] != 1)
-        colorCh = (color == -1 ? line[x] : color);
-
-      this->fillRect(
-        x * scale + (DISPLAY_WIDTH - offsetX), 
-        y * scale + offsetY, 
-        scale, scale, colorCh);
-    }
-  }
-}
-
-// 
-void 
-Graphics::drawRect2(Glyph frame, 
-  short scale, short offsetX, short offsetY, int color, bool clear)
-{
-  if (frame.size() <= 0) return;
-
-  short x, y;
-  // short h = sizeof(frame) / sizeof(frame[0]);
-
-  // if (clearOldFrame && oldFrame.isNull())
-  // {
-  //   for (y = 0; y < oldFrame.size(); y++)
-  //   {
-  //     JsonArray line = oldFrame[y];
-  //     for (x = 0; x < line.size(); x++)
-  //     {
-  //       gfx->drawRect(
-  //         x * scale + offsetX, 
-  //         y * scale + offsetY, 
-  //         scale, scale, this->colorBackground);
-  //     }
-  //   }
-
-  //   oldFrame.clear();
-  // }
-
-  // if (oldFrame.isNull() || !clearOldFrame)
-  // {
-  //   oldFrame     = frame;
-  //   saveOldFrame = true;
-  // }
-
-  if (clear)
-    this->fillScreen(this->colorBackground);
-
-  for (y = 0; y < frame.size(); y++)
-  {
-    std::vector<unsigned char> line = frame[y];
-    for (x = 0; x < line.size(); x++)
-    {
-      int colorCh = (int)this->colorBackground;
-
-      if (line[x] != 1)
-        colorCh = (color == -1 ? line[x] : color);
+      if ((f8?line8[x]:line16[x]) != 1)
+        colorCh = (color == V_NULL ? (f8?line8[x]:line16[x]) : color);
 
       this->fillRect(
         x * scale + (DISPLAY_WIDTH - offsetX), 
@@ -294,13 +215,13 @@ Graphics::print(
     if (code1 > 127)
       code2 = (short) s[++i];
 
-    Glyph gl = this->ch.getChar(code1, code2);
-    offsetX  += gl[0].size() * (_x>0?1:0) + (_x>0?space * scale:0);
+    Glyph_uint8 gl = this->ch.getChar(code1, code2);
+    offsetX       += gl[0].size() * (_x>0?1:0) + (_x>0?space * scale:0);
 
     _x++;
 
-    this->drawRect2(
-      gl, scale, 
+    this->drawRect(
+      gl, {}, scale, 
       x + offsetX * scale, 
       y + offsetY * scale, 
       RGB565(rgb[0], rgb[1], rgb[2]), false);

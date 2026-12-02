@@ -12,13 +12,13 @@ function length($v)
   return 0;
 }
 
-function funx($c,$b=0) { return "/Dozing/64x60/bg/$c.png"; }
+function funx($c) { return "/LooksAround/64x60/bg/$c.png"; }
 
 echo "<pre>";
 
 $dirImg  = "../../img/spark";
 $dirRes  = "./";
-$imgFile = funx("64x64_dozing_frame-1");
+$imgFile = funx("64x64_looksAround_frame-2");
 $resFile = "result.txt";
 
 $path1 = $dirImg . $imgFile;
@@ -60,22 +60,14 @@ function space($n)
 $w = $wh[0];
 $h = $wh[1];
 
+$str = "";
 $arr = [];
 $bg  = [0,255,0];
+$maxLen = 0;
 
 for ($y = 0; $y < $h; ++$y)
 {
   array_push($arr, []);
-  for ($x = 0; $x < $w; $x++)
-    $arr[$y][$x] = -1;
-}
-
-fwrite($fd, "[\n");
-
-for ($y = 0; $y < $h; ++$y)
-{
-  fwrite($fd, space(2) . "[");
-  
   for($x = 0; $x < $w; ++$x)
   {
     $r = $g = $b = 0;
@@ -91,17 +83,40 @@ for ($y = 0; $y < $h; ++$y)
     $clr = (((($b) & 0xF8) << 8) | ((($g) & 0xFC) << 3) | (($r) >> 3));
 
     if ($r == $bg[0] && $g == $bg[1] && $b == $bg[2])
-      $clr = -1;
+      $clr = 1;
 
-    fwrite($fd, $clr . ($x < $w-1 ? "," : ""));
-     
-    $arr[$y][$x] = $clr;
+    $scrl = ($clr."");
+    $slen = length($scrl);
+
+    for ($i = 0; $i < $slen; $i++)
+      array_push($arr[$y], $scrl[$i]);
+
+    if ($x < $w-1)
+      array_push($arr[$y], ' ');
+    
+    if (length($arr[$y]) > $maxLen)
+      $maxLen = length($arr[$y]);
   }
-
-  fwrite($fd, "]" . ($y < $h-1 ? ",\n": ""));
 }
 
-fwrite($fd, "\n]");
+$str .= "{\n";
+for ($r = 0; $r < length($arr); $r++)
+{
+  $str .= space(2) . "{";
+  $row = $arr[$r];
+  $len = $maxLen - length($row);
+
+  for ($c = 0; $c < $len; $c++)
+    array_push($row, '-');
+
+  $len = length($row);
+  for ($i = 0; $i < $len; $i++)
+    $str .= "'" . $row[$i] . "'" . ($i < $len-1? "," : "}");
+
+  $str .= $r < length($arr)-1 ? ",\n":"";
+}
+
+fwrite($fd, $str . "\n}");
 fclose($fd);
 
 print_r($arr);

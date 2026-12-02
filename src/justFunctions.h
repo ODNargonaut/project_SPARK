@@ -4,6 +4,7 @@
 #include <Arduino.h>
 #include <LittleFS.h>
 #include <ArduinoJson.h>
+#include <vector>
 #include "t_Glyph.h"
 #include "magicNum.h"
 
@@ -27,14 +28,15 @@ void showFilesDir(const String &path="/", short maxCount=1e3);
 JsonDocument readFileJSON(const String &path);
 
 // 
-Glyph readFileGlyph(const String &path);
+bool writeFileJSON(const String &path, JsonDocument data={});
 
 // 
-bool writeFileJSON(
-  const String &path, JsonDocument data={}, char *mode=FILE_WRITE);
+std::vector<Glyph_uint16> readFileGlyph(const String &path);
 
 // 
-bool writeFileGlyph(const String &path, String puthForSave="/", Glyph data={}, 
+bool writeFileGlyph(
+  const String &path, std::vector<Glyph_uint8> &arr,
+  String puthForSave="/", bool several=false, 
   char *mode=FILE_WRITE);
 
 // 

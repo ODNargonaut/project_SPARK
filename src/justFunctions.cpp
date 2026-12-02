@@ -1,4 +1,5 @@
 #include <cstring>
+#include <algorithm>
 #include "justFunctions.h"
 #include "globals.h"
 #include "magicNum.h"
@@ -14,7 +15,7 @@ printMemory(void)
 
 #if SERIAL_DEBUG
   Serial.print("\nОстаток стека: ");
-  Serial.println(uxTaskGetStackHighWaterMark(NULL));
+  Serial.print(uxTaskGetStackHighWaterMark(NULL)); Serial.println(" байт");
   Serial.printf("Куча всего: %u байт\n", total);
   Serial.printf("Свободно сейчас: %u байт\n", freeNow);
   Serial.printf("Использовано кучей: %u байт\n", total - freeNow);
@@ -160,58 +161,8 @@ readFileJSON(const String &path)
 
 
 // 
-Glyph 
-readFileGlyph(const String &path)
-{
-  File fd1, fd2;
-  JsonDocument jd;
-  Glyph res = {};
-
-  if (openFile(fd1, path)          && 
-      getJson(fd1, jd)             &&
-      jd["rows"].is<short int>()   && 
-      jd["cols"].is<short int>()   && 
-      jd["file"].is<const char*>() && 
-      openFile(fd2, jd["file"])) 
-  {
-    short rows = jd["rows"];
-    short cols = jd["cols"];
-
-    size_t sz     = (size_t)rows * cols;
-    uint8_t* data = new uint8_t[sz];
-
-    int bytesRead = fd2.read(data, sz);
-    fd2.close();
-
-    if (bytesRead != (int)sz)
-    {
-#if SERIAL_DEBUG
-    Serial.println("Прочитано неверное количество байт");
-#endif
-    }
-    else
-    {
-      for (short r = 0; r < rows; r++)
-      {
-        std::vector<unsigned char> tmp;
-        for (short c = 0; c < cols; c++)
-          tmp.push_back(data[r * cols + c]);
-        res.push_back(tmp);
-      }
-    }
-
-    delete[] data;
-  }
-
-  fd1.close();
-
-  return res;
-}
-
-
-// 
 bool 
-writeFileJSON(const String &path, JsonDocument data, char *mode)
+writeFileJSON(const String &path, JsonDocument data)
 {
   File fd;
   JsonDocument jd;
@@ -228,12 +179,107 @@ writeFileJSON(const String &path, JsonDocument data, char *mode)
 
 
 // 
-bool 
-writeFileGlyph(const String &path, String pathForSave, Glyph data, char *mode)
+std::vector<Glyph_uint16>   
+readFileGlyph(const String &path)
 {
   File fd1, fd2;
   JsonDocument jd;
-  String fileBin;
+  Glyph_uint16 gl;
+  std::vector<Glyph_uint16> res = {};
+  
+  if (openFile(fd1, path) && 
+      getJson(fd1, jd)    &&
+      jd["glyphs"].is<JsonArray>()) 
+  {
+    fd1.close();
+    short sz = jd["glyphs"].size();
+    for (short i = 0; i < sz; i++)
+    {
+      JsonObject o = jd["glyphs"][i];
+
+      if (!(o["rows"].is<short int>()      && 
+            o["cols"].is<short int>()      && 
+            o["file"].is<const char*>()    && 
+            String(o["file"]).length() > 0 && 
+            openFile(fd2, o["file"])))
+      {
+        continue;
+      }
+
+      short rows = o["rows"];
+      short cols = o["cols"];
+
+      size_t sz     = (size_t)rows * cols;
+      uint8_t* data = new uint8_t[sz];
+
+      int bytesRead = fd2.read(data, sz);
+      fd2.close();
+
+      if (bytesRead != (int)sz)
+      {
+#if SERIAL_DEBUG
+        Serial.print("Прочитано неверное количество байт [");
+        Serial.print((String)o["file"]); Serial.println("]");
+#endif
+      }
+      else
+      {
+        for (unsigned short r = 0, n=0, i=1; r < rows; r++, n=0, i=1)
+        {
+          std::vector<unsigned short> tmp;
+          for (short c = cols-1; c >= 0; c--)
+          {
+            char ch = data[r * cols + c];
+            if (ch == '-') continue;
+            if (ch != ' ')
+            {
+              switch(ch)
+              {
+                case '0': n += i * 0; break;
+                case '1': n += i * 1; break;
+                case '2': n += i * 2; break;
+                case '3': n += i * 3; break;
+                case '4': n += i * 4; break;
+                case '5': n += i * 5; break;
+                case '6': n += i * 6; break;
+                case '7': n += i * 7; break;
+                case '8': n += i * 8; break;
+                case '9': n += i * 9; break;
+              }
+              i *= 10;
+            }
+            
+            if (ch == ' ' || c == 0)
+            {
+              tmp.push_back(n);
+              n = 0;
+              i = 1;
+            }
+          }
+          std::reverse(tmp.begin(), tmp.end());
+          gl.push_back(tmp);
+        }
+        res.push_back(gl);
+        gl.clear();
+      }
+
+      delete[] data;
+    }
+  }
+  fd1.close();
+  return res;
+}
+
+
+// 
+bool 
+writeFileGlyph(
+  const String &path, std::vector<Glyph_uint8> &arr, 
+  String pathForSave, bool several, char *mode)
+{
+  File fd1, fd2;
+  JsonDocument jd1, jd2;
+  DeserializationError err;
   bool check = false, b = true;
 
   if (!exsitsFile(path))
@@ -245,66 +291,86 @@ writeFileGlyph(const String &path, String pathForSave, Glyph data, char *mode)
   if (!b || !openFile(fd1, path)) 
     return false;
 
-  if (!(b = getJson(fd1, jd))  || 
-      !(jd["rows"].is<short int>() && 
-        jd["cols"].is<short int>() && 
-        jd["file"].is<const char*>()))
+  if (!(getJson(fd1, jd1) && jd1["glyphs"].is<JsonArray>()))
   {
-    fileBin     = ((jd["file"].is<const char*>())?(String)jd["file"]:"");
-    char json[] = R"json(
-    {
-      "rows": 0,
-      "cols": 0,
-      "file": ""
-    })json";
-
-    DeserializationError err = deserializeJson(jd, json);
-
-    if (err)
+    char json[] = R"json({"glyphs":[]})json";
+    if (err = deserializeJson(jd1, json))
     {
 #if SERIAL_DEBUG
-      Serial.println("Ошибка объекта...");
+      Serial.println("[0] Ошибка объекта...");
 #endif
+      b = false;
     }
     else
+    {
+      writeFileJSON(path, jd1);
       b = true;
+    }
   }
-  else
-    fileBin = (String)jd["file"];
 
   fd1.close();
 
-  if (b && !jd.isNull())
+  char json[] = R"json(
   {
-    if (fileBin.length() > 0 && removeFile(fileBin));
+    "rows": 0,
+    "cols": 0,
+    "file": ""
+  })json";
 
-    int ch1 = (int)random(1e4, 1e5);
-    int ch2 = (int)random(1e4, 1e5);
-    int ch3 = (int)random(1e4, 1e5);
-
-    String name = String(ch1) + "-" + String(ch2) + "-" + String(ch3);
-
-    jd["file"] = (pathForSave.length()<=0?"/":pathForSave) + name + ".bin";
-
-    if (openFile(fd2, jd["file"], FILE_WRITE))
+  if (b && !jd1.isNull() && !(err = deserializeJson(jd2, json)))
+  {
+    if (!several)
     {
-      short rows = data.size();
-      short cols = data[0].size();
-      
-      size_t sz   = (size_t)rows * cols;
-      uint8_t* dt = new uint8_t[sz];
+      for (short i = 0; i < jd1["glyphs"].size();)
+      {
+        if (jd1["glyphs"][i].is<JsonObject>())
+        {
+          JsonObject o = jd1["glyphs"][i].as<JsonObject>();
+          if (o["file"].is<const char*>() && String(o["file"]).length() > 0)
+            removeFile((String)o["file"]);
+        }
+        jd1["glyphs"].remove(i);
+      }
+    }
 
-      for (short r=0; r < rows; r++)
-        for (short c=0; c < cols; c++)
-          dt[r * cols + c] = data[r][c];
+    if (!arr.empty())
+    {
+      short sz = arr.size();
+      for (short i = 0; i < sz; i++)
+      {
+        int ch1 = (int)random(1e4, 1e5);
+        int ch2 = (int)random(1e4, 1e5);
+        int ch3 = (int)random(1e4, 1e5);
 
-      jd["rows"] = rows;
-      jd["cols"] = cols;
+        String name = String(ch1) + "-" + String(ch2) + "-" + String(ch3);
 
-      fd2.write(dt, sz);
-      fd2.close();
-      delete[] dt;
-      check = writeFileJSON(path, jd);
+        jd2["file"] = (pathForSave.length()<=0?"/":pathForSave) + name + ".bin";
+
+        if (openFile(fd2, jd2["file"], FILE_WRITE))
+        {
+          Glyph_uint8 gl = arr[i];
+
+          short rows = gl.size();
+          short cols = gl[0].size();
+          
+          size_t sz   = (size_t)rows * cols;
+          uint8_t* dt = new uint8_t[sz];
+
+          for (short r=0; r < rows; r++)
+            for (short c=0; c < cols; c++)
+              dt[r * cols + c] = gl[r][c];
+
+          jd2["rows"] = rows;
+          jd2["cols"] = cols;
+
+          fd2.write(dt, sz);
+          fd2.close();
+          delete[] dt;
+
+          jd1["glyphs"].add(jd2);
+        }
+        check = writeFileJSON(path, jd1);
+      }
     }
   }
 
