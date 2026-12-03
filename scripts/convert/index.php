@@ -12,13 +12,13 @@ function length($v)
   return 0;
 }
 
-function funx($c) { return "/LooksAround/64x60/bg/$c.png"; }
+function funx($c) { return "/Dozing/64x60/bg/$c.png"; }
 
 echo "<pre>";
 
 $dirImg  = "../../img/spark";
 $dirRes  = "./";
-$imgFile = funx("64x64_looksAround_frame-2");
+$imgFile = funx("64x64_dozing_frame-1");
 $resFile = "result.txt";
 
 $path1 = $dirImg . $imgFile;

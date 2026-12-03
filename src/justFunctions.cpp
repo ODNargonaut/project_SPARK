@@ -275,7 +275,7 @@ readFileGlyph(const String &path)
 bool 
 writeFileGlyph(
   const String &path, std::vector<Glyph_uint8> &arr, 
-  String pathForSave, bool several, char *mode)
+  String pathForSave, bool pushBack, char *mode)
 {
   File fd1, fd2;
   JsonDocument jd1, jd2;
@@ -319,7 +319,7 @@ writeFileGlyph(
 
   if (b && !jd1.isNull() && !(err = deserializeJson(jd2, json)))
   {
-    if (!several)
+    if (!pushBack)
     {
       for (short i = 0; i < jd1["glyphs"].size();)
       {

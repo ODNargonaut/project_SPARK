@@ -76,6 +76,9 @@ class Spark
   private: String STT_START_TIME_DOZING = "spark_startTimeDozing";
   private: String STT_START_TIME_I      = "spark_startTimeI";
   private: String STT_TIME_MARK         = "spark_timeMark";
+#if SERIAL_DEBUG
+  private: String STT_LOADING_TIME      = "spark_loadingTime";
+#endif
 
   private: char state = V_NULL;
 
@@ -103,6 +106,10 @@ class Spark
   private: float timeMark = 0;
   
   private: short pauseMoments = 15;
+
+#if SERIAL_DEBUG
+  private: float loadingTime = 0;
+#endif
 
   private: char typeSprites = -1;
   private: std::vector<Glyph_uint16> sprites = {};

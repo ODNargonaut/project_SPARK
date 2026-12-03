@@ -17,6 +17,9 @@ Spark::Spark(Graphics& graph, EventTouch& etouch)
   mapAllStartTime[this->STT_START_TIME_DOZING] = 0;
   mapAllStartTime[this->STT_START_TIME_I]      = 0;
   mapAllStartTime[this->STT_TIME_MARK]         = 0;
+#if SERIAL_DEBUG
+  mapAllStartTime[this->STT_LOADING_TIME]      = 0;
+#endif
 
   this->graph   = graph;
   this->etouch  = &etouch;
@@ -26,16 +29,13 @@ Spark::Spark(Graphics& graph, EventTouch& etouch)
   this->etouch->addEventOn(this->BTN_REACTION_TOUCH, EVENT_CLICK, 0,0, 
     {0, DISPLAY_WIDTH, 0, DISPLAY_HEIGHT});
 
-  // this->updateTimeChangeState();
-  // this->updateTimeDozing();
+  this->updateTimeChangeState();
+  this->updateTimeDozing();
 
   this->posX = this->byDefPosX;
-  // this->posY = this->byDefPosY;
-  this->posY = 0;
+  this->posY = this->byDefPosY;
 
   this->graph.fillScreen(RGB565_BLACK);
-
-  // this->animation(1, 1.2, 0.3, this->getImgLooksAround());
 }
 
 // 
@@ -49,43 +49,43 @@ Spark::reset(void)
 void 
 Spark::view(TouchData td)
 {
-//   if (this->state == this->STATE_SPARK_EXPECTATION)
-//   {
-//     if (td.type == EVENT_CLICK)
-//     {
-//       this->state = this->STATE_SPARK_REACTION_TOUCH;
-//       this->resetCountsForLED();
-//     }
+  if (this->state == this->STATE_SPARK_EXPECTATION)
+  {
+    if (td.type == EVENT_CLICK)
+    {
+      this->state = this->STATE_SPARK_REACTION_TOUCH;
+      this->resetCountsForLED();
+    }
 
-//     if (this->startTimeAnim  == 0 && 
-//         this->startTimeMove  == 0 && 
-//         this->startTimePause == 0 && 
-//         this->countMoments   == 0)
-//     {
-//       if (getTime() >= updateVarStartTime(this->stateChangeTime, 
-//                                           this->STT_STATE_CHANGE_TIME))
-//       {
-//         this->state = this->STATE_SPARK_GAME_OFFER;
-//         this->resetTimersAMPI();
-//         this->resetCountsForLED();
-//       }
+    if (this->startTimeAnim  == 0 && 
+        this->startTimeMove  == 0 && 
+        this->startTimePause == 0 && 
+        this->countMoments   == 0)
+    {
+      if (getTime() >= updateVarStartTime(this->stateChangeTime, 
+                                          this->STT_STATE_CHANGE_TIME))
+      {
+        this->state = this->STATE_SPARK_GAME_OFFER;
+        this->resetTimersAMPI();
+        this->resetCountsForLED();
+      }
 
-//       if (getTime() >= updateVarStartTime(this->startTimeDozing, 
-//                                           this->STT_START_TIME_DOZING))
-//       {
-//         this->state = this->STATE_SPARK_DOZING;
-//         this->resetTimersAMPI();
-//         this->resetCountsForLED();
-//       }
-//     }
-//   }
+      if (getTime() >= updateVarStartTime(this->startTimeDozing, 
+                                          this->STT_START_TIME_DOZING))
+      {
+        this->state = this->STATE_SPARK_DOZING;
+        this->resetTimersAMPI();
+        this->resetCountsForLED();
+      }
+    }
+  }
 
-//      if (this->state == this->STATE_SPARK_POWER_ON)       this->statePowerOn();
-// else if (this->state == this->STATE_SPARK_EXPECTATION)    this->stateExpectation();
-// else if (this->state == this->STATE_SPARK_REACTION_TOUCH) this->stateReactionTouch(td);
-// else if (this->state == this->STATE_SPARK_SURPRISED)      this->stateSurprised();
-// else if (this->state == this->STATE_SPARK_GAME_OFFER)     this->stateGameOffer();
-// else if (this->state == this->STATE_SPARK_DOZING)         this->stateDozing(td);
+     if (this->state == this->STATE_SPARK_POWER_ON)       this->statePowerOn();
+else if (this->state == this->STATE_SPARK_EXPECTATION)    this->stateExpectation();
+else if (this->state == this->STATE_SPARK_REACTION_TOUCH) this->stateReactionTouch(td);
+else if (this->state == this->STATE_SPARK_SURPRISED)      this->stateSurprised();
+else if (this->state == this->STATE_SPARK_GAME_OFFER)     this->stateGameOffer();
+else if (this->state == this->STATE_SPARK_DOZING)         this->stateDozing(td);
 
   // if (td.type == EVENT_CLICK)
   // {
@@ -95,10 +95,6 @@ Spark::view(TouchData td)
   //   if (this->countFrames >= sprites.size())
   //     this->countFrames = 0;
   // }
-
-  // if (this->countMoments == 0)
-    this->animation(3, 2, 0.5, this->getImgLooksAround());
-    printMemory();
 }
 
 // 
@@ -107,20 +103,20 @@ Spark::statePowerOn(void)
 {
   this->animationLED(0.01, true, {{255,191,64}});
 
+  // if (this->countMoments == 0)
+  //   this->movement(1, 10, this->getImgStaticHead(), true, -6);
+
+  // else if (this->countMoments == 1)
+  //   this->animation(2, 1.4, 0.35, this->getImgBlinking());
+
+  // else if (this->countMoments == 2)
+  //   this->animation(3, 2, 0.5, this->getImgLooksAround());
+
+  // else if (this->countMoments == 3)
+  //   this->pause(4, 2);
+
   if (this->countMoments == 0)
-    this->movement(1, 5, this->getImgStaticHead());
-
-  else if (this->countMoments == 1)
-    this->animation(2, 1.2, 0.3, this->getImgBlinking());
-
-  else if (this->countMoments == 2)
-    this->animation(3, 2, 0.5, this->getImgLooksAround());
-
-  else if (this->countMoments == 3)
-    this->pause(4, 2);
-
-  else if (this->countMoments == 4)
-    this->movement(5, 5, this->getImgStaticHead(), false, 10);
+    this->movement(5, 5, this->getImgStaticTail(), false, 10);
 
   else if (this->countMoments == 5)
   {
@@ -134,32 +130,32 @@ Spark::statePowerOn(void)
   else if (this->countMoments == 7)
     this->animation(8, 4, 0.28, this->getImgTailIsMoving(), false);
 
-  else if (this->countMoments == 8)
-    this->pause(9, 0.5);
+  // else if (this->countMoments == 8)
+  //   this->pause(9, 0.5);
 
-  else if (this->countMoments == 9)
-    this->movement(10, 5, this->sprites, false, 10);
+  // else if (this->countMoments == 9)
+  //   this->movement(10, 5, this->sprites, false, 10);
 
-  else if (this->countMoments == 10)
-  {
-    this->posX = this->byDefPosX;
-    this->countMoments = 11;
-  }
+  // else if (this->countMoments == 10)
+  // {
+  //   this->posX = this->byDefPosX;
+  //   this->countMoments = 11;
+  // }
 
-  else if (this->countMoments == 11)
-  {
-    this->countFrames = 0;
-    this->movement(12, 5, this->getImgStaticHead(), true, -10);
-  }
+  // else if (this->countMoments == 11)
+  // {
+  //   this->countFrames = 0;
+  //   this->movement(12, 5, this->getImgStaticHead(), true, -10);
+  // }
 
-  else if (this->countMoments == 12)
-  {
-    this->countMoments = 0;
-    this->state        = this->STATE_SPARK_EXPECTATION;
-    this->resetTimersAMPI();
-    this->resetCountsForLED();
-    this->updateTimePauseMoments();
-  }
+  // else if (this->countMoments == 12)
+  // {
+  //   this->countMoments = 0;
+  //   this->state        = this->STATE_SPARK_EXPECTATION;
+  //   this->resetTimersAMPI();
+  //   this->resetCountsForLED();
+  //   this->updateTimePauseMoments();
+  // }
 }
 
 // 
@@ -617,13 +613,17 @@ Spark::movement(short nm, float st, std::vector<Glyph_uint16> sprites,
           this->posX = x = (x > maxX ? maxX : x);
       }
 
-      if (axis == 'Y' && (b && y > minY || !b && y < maxY) || 
-          axis == 'X' && (b && x > minX || !b && x < maxX))
+      if (axis == 'Y' && (b && y >= minY || !b && y <= maxY) || 
+          axis == 'X' && (b && x >= minX || !b && x <= maxX))
       {
         this->graph.drawRect({}, sprites[this->countFrames], 3, x, y);
       }
-      else
+      
+      if (!(axis == 'Y' && (b && y > minY || !b && y < maxY) || 
+            axis == 'X' && (b && x > minX || !b && x < maxX)))
+      {
         this->startTimeMove = getTime();
+      }
     }
   }
   else
@@ -693,11 +693,20 @@ Spark::checkCountLED(void)
 std::vector<Glyph_uint16> 
 Spark::getFrames(String path, String name)
 {
+#if SERIAL_DEBUG
   printMemory();
   float oldTime = getTime();
+#endif
+
   std::vector<Glyph_uint16> sprites = readFileGlyph(path);
-  Serial.println(getTime() - oldTime);
+
+#if SERIAL_DEBUG
+  oldTime = updateVarStartTime(oldTime, this->STT_LOADING_TIME);
+  float n = getTime() - oldTime;
+  this->loadingTime = n * (n<0?-1:1);
   printMemory();
+#endif
+
   if (sprites.empty())
   {
 #if SERIAL_DEBUG

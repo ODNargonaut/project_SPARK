@@ -36,7 +36,7 @@ std::vector<Glyph_uint16> readFileGlyph(const String &path);
 // 
 bool writeFileGlyph(
   const String &path, std::vector<Glyph_uint8> &arr,
-  String puthForSave="/", bool several=false, 
+  String puthForSave="/", bool pushBack=false, 
   char *mode=FILE_WRITE);
 
 // 
@@ -76,6 +76,6 @@ std::vector<String> array_keys(T& arr)
 }
 
 /* Нужно вызывать, если надо обновить файлы во flash-памяти */
-#include "initFileForProgs.h"
+// #include "initFileForProgs.h"
 
 #endif

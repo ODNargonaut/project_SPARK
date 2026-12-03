@@ -2,7 +2,7 @@
 #define _MAGIC_NUM_H
 
 /* Включает/Отлкючает Serial откладку */
-#define SERIAL_DEBUG 1
+#define SERIAL_DEBUG 0
 /* Включает/Отключает подстветку области у событий */
 #define VISIBLE_AREA_EVENT 0
 
